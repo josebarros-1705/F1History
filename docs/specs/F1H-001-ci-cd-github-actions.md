@@ -16,7 +16,12 @@ it (lint, Docker publish, deploy), but that is explicitly out of scope here.
 ### In
 
 - A GitHub Actions workflow with two separate jobs: `build` and `test`.
-- Triggers on push (any branch) and on pull requests targeting `main`.
+- Triggers on push to `main` and on pull requests targeting `main`. (Originally
+  "push on any branch" — changed after the first real PR run showed every
+  commit on a branch with an open PR triggering the workflow twice, once per
+  trigger. Restricting `push` to `main` means every commit is still checked
+  exactly once: direct pushes to `main` via `push`, everything else via the
+  PR's `pull_request` trigger.)
 - Runner: `ubuntu-latest`.
 - `build` job: restore + build the solution, failing the job on any build error.
 - `test` job: restore + run all tests in `F1History.Tests`, collecting branch
@@ -100,8 +105,8 @@ N/A — no HTTP endpoints are introduced.
 
 ## Acceptance Criteria
 
-- **AC-1:** Pushing to any branch, or opening/updating a PR targeting `main`,
-  triggers the workflow with both the `build` and `test` jobs.
+- **AC-1:** Pushing directly to `main`, or opening/updating a PR targeting
+  `main`, triggers the workflow with both the `build` and `test` jobs.
 - **AC-2:** Given the solution does not compile, when the `build` job runs,
   then it fails and the overall workflow reports failure.
 - **AC-3:** Given any test in `F1History.Tests` fails, when the `test` job
