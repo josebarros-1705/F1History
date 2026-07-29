@@ -1,0 +1,10 @@
+**/.git
+**/.idea
+**/.vs
+**/bin
+**/obj
+**/node_modules
+**/Dockerfile*
+**/docker-compose*
+**/tests
+**/.claude
