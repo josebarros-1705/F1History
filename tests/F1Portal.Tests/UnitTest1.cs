@@ -1,4 +1,4 @@
-namespace F1History.Tests;
+namespace F1Portal.Tests;
 
 public class UnitTest1
 {

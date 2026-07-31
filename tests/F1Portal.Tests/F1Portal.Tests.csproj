@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <RootNamespace>F1History.Tests</RootNamespace>
+    <RootNamespace>F1Portal.Tests</RootNamespace>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
   </PropertyGroup>
 
@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\F1History.Api\F1History.Api.csproj" />
+    <ProjectReference Include="..\..\src\F1Portal.Api\F1Portal.Api.csproj" />
   </ItemGroup>
 
 </Project>

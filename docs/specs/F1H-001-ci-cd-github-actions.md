@@ -24,14 +24,14 @@ it (lint, Docker publish, deploy), but that is explicitly out of scope here.
   PR's `pull_request` trigger.)
 - Runner: `ubuntu-latest`.
 - `build` job: restore + build the solution, failing the job on any build error.
-- `test` job: restore + run all tests in `F1History.Tests`, collecting branch
+- `test` job: restore + run all tests in `F1Portal.Tests`, collecting branch
   coverage via `Microsoft.Testing.Extensions.CodeCoverage` (`dotnet test
   --coverage --coverage-output-format cobertura`) — **not** `coverlet.collector`
   as originally specced; this project's test runner is Microsoft.Testing.Platform
   (set via `global.json`), which does not support VSTest-based collectors like
   `coverlet.collector` at all (`dotnet test` refuses `--collect`/`--settings`
   outright). Discovered during implementation; see Deferred Decisions.
-- Branch coverage threshold of **85%**, measured against `F1History.Api` only
+- Branch coverage threshold of **85%**, measured against `F1Portal.Api` only
   (test project code excluded from the measurement). The `test` job fails if
   coverage falls below this threshold.
 - A `ReportGenerator` step that reads the Cobertura output and enforces the
@@ -65,7 +65,7 @@ N/A — no HTTP endpoints are introduced.
 
 - Required status checks on `main` are configured for `build` and `test`.
   **"Include administrators" starts OFF**: the repo currently has zero real
-  test coverage of `F1History.Api` (only the template's placeholder test
+  test coverage of `F1Portal.Api` (only the template's placeholder test
   exists), so a hard 85%-branch-coverage gate that even the owner can't
   bypass would block every merge, including the first real feature PR. Once
   real coverage exists, flip this on (see Deferred Decisions).
@@ -109,9 +109,9 @@ N/A — no HTTP endpoints are introduced.
   `main`, triggers the workflow with both the `build` and `test` jobs.
 - **AC-2:** Given the solution does not compile, when the `build` job runs,
   then it fails and the overall workflow reports failure.
-- **AC-3:** Given any test in `F1History.Tests` fails, when the `test` job
+- **AC-3:** Given any test in `F1Portal.Tests` fails, when the `test` job
   runs, then it fails and the overall workflow reports failure.
-- **AC-4:** Given branch coverage of `F1History.Api` is below 85%, when the
+- **AC-4:** Given branch coverage of `F1Portal.Api` is below 85%, when the
   `test` job's coverage-threshold step runs, then it fails and the overall
   workflow reports failure.
 - **AC-5:** Given the `test` job runs (pass or fail), then the branch coverage
@@ -135,12 +135,12 @@ N/A — no HTTP endpoints are introduced.
   MTP-native equivalent, `Microsoft.Testing.Extensions.CodeCoverage`, produces
   the same Cobertura format via `dotnet test --coverage
   --coverage-output-format cobertura`, so the `ReportGenerator` threshold step
-  downstream is unaffected. Exclusion of `F1History.Tests` from the
+  downstream is unaffected. Exclusion of `F1Portal.Tests` from the
   measurement uses this package's own config rather than a VSTest
   `.runsettings` file.
 - **`enforce_admins` starts `false`** — fallback: the repo owner can bypass
   the required checks (including the 85% coverage gate) until real feature
-  code in `F1History.Api` has test coverage. **Revisit trigger:** once the
+  code in `F1Portal.Api` has test coverage. **Revisit trigger:** once the
   first real feature (non-template) code is covered ≥85% and a normal PR has
   merged cleanly through the gate, flip `enforce_admins` to `true` via `gh api`
   so AC-6 applies to everyone.

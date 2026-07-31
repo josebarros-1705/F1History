@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Context
 
-F1History is a .NET 10 REST API serving historical Formula 1 data (races, drivers, standings, results). CRUD-heavy domain, solo developer, single deployable — architecture favors low ceremony over layering.
+F1Portal is a .NET 10 REST API serving historical and current Formula 1 data (races, drivers, standings, results, championships). CRUD-heavy domain, solo developer, single deployable — architecture favors low ceremony over layering.
 
 ## Tech Stack
 
@@ -21,7 +21,7 @@ F1History is a .NET 10 REST API serving historical Formula 1 data (races, driver
 
 ```
 src/
-  F1History.Api/
+  F1Portal.Api/
     Features/
       [Feature]/
         [Operation].cs          # Command/Query + Handler + Response + Endpoint
@@ -31,7 +31,7 @@ src/
       Extensions/                # Service registration helpers
     Program.cs
 tests/
-  F1History.Tests/
+  F1Portal.Tests/
     Features/
       [Feature]/
         [Operation]Tests.cs
@@ -57,16 +57,16 @@ Handlers talk directly to `AppDbContext` — no repository/service abstraction l
 dotnet build
 
 # Run (development)
-dotnet run --project src/F1History.Api
+dotnet run --project src/F1Portal.Api
 
 # Run tests
 dotnet test
 
 # Add EF migration
-dotnet ef migrations add [Name] --project src/F1History.Api
+dotnet ef migrations add [Name] --project src/F1Portal.Api
 
 # Apply migrations
-dotnet ef database update --project src/F1History.Api
+dotnet ef database update --project src/F1Portal.Api
 
 # Format check
 dotnet format --verify-no-changes

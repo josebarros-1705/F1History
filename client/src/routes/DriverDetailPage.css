@@ -1,0 +1,204 @@
+.driver-detail {
+  flex: 1;
+  padding: var(--space-8);
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.driver-detail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-8);
+  transition: color 150ms ease;
+}
+
+.driver-detail__back:hover {
+  color: var(--signal-amber);
+}
+
+.driver-detail__status {
+  color: var(--text-dim);
+  padding: var(--space-8) 0;
+}
+
+.driver-detail__status--error {
+  color: var(--signal-red);
+  font-weight: 600;
+}
+
+.driver-detail__header {
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--rule-bright);
+}
+
+.driver-detail__id {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  margin-bottom: var(--space-2);
+}
+
+.driver-detail__name {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.driver-detail__name strong {
+  font-weight: 800;
+}
+
+.driver-detail__body {
+  margin-bottom: var(--space-12);
+}
+
+.driver-detail__body--with-photo {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* Photo coverage is partial by design: only current-era drivers have a
+   source (OpenF1's official headshots). Historical drivers render no frame
+   at all rather than a placeholder, so --with-photo is the only layout
+   that reserves this column. */
+.driver-detail__photo-frame {
+  width: 200px;
+  height: 240px;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.driver-detail__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* The wired dossier: a schematic spine with connector nodes, one per fact.
+   --wire-reach is the horizontal distance from a node's own left edge back
+   to the spine; the connector line and dot both measure from that edge, so
+   they must share this one value or they drift apart at different rems. */
+.driver-detail__wire {
+  --wire-reach: calc(var(--space-8) - var(--space-2));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-left: var(--space-8);
+}
+
+.driver-detail__wire::before {
+  content: '';
+  position: absolute;
+  left: var(--space-2);
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: var(--rule-bright);
+}
+
+.driver-detail__node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.driver-detail__node::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--wire-reach));
+  top: 0.44rem;
+  width: var(--wire-reach);
+  height: 1px;
+  background: var(--rule-bright);
+  transition: background-color 200ms ease;
+}
+
+.driver-detail__node-dot {
+  position: absolute;
+  left: calc(-1 * var(--wire-reach) - 4px);
+  top: calc(0.44rem - 4px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--rule-bright);
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.driver-detail__node:hover::before {
+  background: var(--signal-amber);
+}
+
+.driver-detail__node:hover .driver-detail__node-dot {
+  background: var(--signal-amber);
+  border-color: var(--signal-amber);
+}
+
+.driver-detail__node-value {
+  font-size: 1rem;
+}
+
+.driver-detail__reference {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+  color: var(--text);
+  width: fit-content;
+  max-width: 100%;
+  transition: border-color 150ms ease;
+}
+
+.driver-detail__reference:hover {
+  border-color: var(--signal-red);
+  color: var(--signal-red);
+}
+
+.driver-detail__reference-url {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+  .driver-detail {
+    padding: var(--space-4);
+  }
+
+  .driver-detail__name {
+    font-size: 1.5rem;
+  }
+
+  .driver-detail__node {
+    grid-template-columns: 6rem 1fr;
+  }
+
+  .driver-detail__body--with-photo {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-detail__photo-frame {
+    width: 140px;
+    height: 168px;
+  }
+}

@@ -5,11 +5,11 @@ WORKDIR /src
 # Copy project files and restore first so the NuGet cache layer survives
 # source-only changes.
 COPY ["Directory.Build.props", "Directory.Packages.props", "global.json", "./"]
-COPY ["src/F1History.Api/F1History.Api.csproj", "src/F1History.Api/"]
-RUN dotnet restore "src/F1History.Api/F1History.Api.csproj"
+COPY ["src/F1Portal.Api/F1Portal.Api.csproj", "src/F1Portal.Api/"]
+RUN dotnet restore "src/F1Portal.Api/F1Portal.Api.csproj"
 
 COPY . .
-RUN dotnet publish "src/F1History.Api/F1History.Api.csproj" \
+RUN dotnet publish "src/F1Portal.Api/F1Portal.Api.csproj" \
     -c Release \
     -o /app/publish \
     --no-restore
@@ -25,4 +25,4 @@ COPY --from=build /app/publish .
 
 EXPOSE 8080
 
-ENTRYPOINT ["dotnet", "F1History.Api.dll"]
+ENTRYPOINT ["dotnet", "F1Portal.Api.dll"]

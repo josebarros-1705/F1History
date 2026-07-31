@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-31T17:20:00Z",
+  "title": "Design System: F1Portal",
+  "extensions": {
+    "colorMeta": {
+      "bg": { "role": "neutral", "displayName": "Void Black", "canonical": "#0a0a0a", "tonalRamp": ["#000000", "#0a0a0a", "#131311", "#1f1f1c", "#3a3a35", "#5c5b54", "#8f8d84", "#f5f4ef"] },
+      "text": { "role": "neutral", "displayName": "Paper", "canonical": "#f5f4ef", "tonalRamp": ["#0a0a0a", "#2c2b26", "#46443c", "#5c5b54", "#8f8d84", "#c4c2ba", "#e2e0d8", "#f5f4ef"] },
+      "signal-red": { "role": "primary", "displayName": "Signal Red", "canonical": "#e10600", "tonalRamp": ["#2b0000", "#4d0100", "#7a0200", "#a90300", "#e10600", "#f13a2e", "#f77b6e", "#fcbdb5"] },
+      "signal-amber": { "role": "secondary", "displayName": "Signal Amber", "canonical": "#ffb800", "tonalRamp": ["#332400", "#5c4000", "#8a5f00", "#b87e00", "#ffb800", "#ffc933", "#ffdb80", "#ffedc2"] },
+      "signal-green": { "role": "tertiary", "displayName": "Signal Green", "canonical": "#00d26a", "tonalRamp": ["#002915", "#004c27", "#007339", "#009b4c", "#00d26a", "#33da85", "#80e9b4", "#c2f5da"] }
+    },
+    "typographyMeta": {
+      "label": { "displayName": "Label", "purpose": "Column headers, field labels, button text — uppercase, tracked." },
+      "title": { "displayName": "Title", "purpose": "Page-level headings only." },
+      "body": { "displayName": "Body", "purpose": "Driver names, prose values." },
+      "data": { "displayName": "Data", "purpose": "Codes, numbers, dates — anything measured or counted." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "state-transition", "value": "150ms ease", "purpose": "Border-color and background-tint shifts on hover/focus. The only motion in the system." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pagination Button",
+      "kind": "button",
+      "refersTo": "pager-btn",
+      "description": "PREV/NEXT roster navigation. Sharp rectangle, state-only red hover.",
+      "html": "<button class=\"ds-pager-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 8H3M7 4 3 8l4 4\"/></svg> PREV</button>",
+      "css": ".ds-pager-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: 1px solid #46443c; color: #f5f4ef; font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.06em; padding: 0.5rem 1rem; cursor: pointer; transition: border-color 150ms ease, color 150ms ease; } .ds-pager-btn:hover:not(:disabled) { border-color: #e10600; color: #e10600; } .ds-pager-btn:disabled { color: #5c5b54; border-color: #2c2b26; cursor: not-allowed; }"
+    },
+    {
+      "name": "Roster Row",
+      "kind": "custom",
+      "refersTo": "row-hover",
+      "description": "One driver in the archive list. No card shell — a grid row separated by a hairline.",
+      "html": "<a class=\"ds-roster-row\" href=\"#\"><span class=\"ds-mono\">VER</span><span>Max <strong>Verstappen</strong></span><span>Dutch</span><span class=\"ds-mono\">3</span></a>",
+      "css": ".ds-roster-row { display: grid; grid-template-columns: 4.5rem 1fr 8rem 3.5rem; align-items: center; gap: 1rem; padding: 0.75rem 0.5rem; border-bottom: 1px solid #2c2b26; text-decoration: none; color: #f5f4ef; transition: border-color 150ms ease, background-color 150ms ease; } .ds-roster-row:hover, .ds-roster-row:focus-visible { border-bottom-color: #ffb800; background: color-mix(in srgb, #ffb800 6%, transparent); } .ds-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Wire Node",
+      "kind": "custom",
+      "refersTo": "wire-node",
+      "description": "The signature component: one fact on a driver's schematic spine. A hollow connector dot joined to its label by a horizontal tick, lighting amber on hover.",
+      "html": "<div class=\"ds-wire-node\"><span class=\"ds-wire-dot\"></span><span class=\"ds-label\">CODE</span><span class=\"ds-mono\">VER</span></div>",
+      "css": ".ds-wire-node { position: relative; display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; gap: 1rem; } .ds-wire-node::before { content: ''; position: absolute; left: -1.5rem; top: 0.44rem; width: 1.5rem; height: 1px; background: #46443c; transition: background-color 200ms ease; } .ds-wire-dot { position: absolute; left: calc(-1.5rem - 4px); top: calc(0.44rem - 4px); width: 9px; height: 9px; border-radius: 50%; background: #0a0a0a; border: 1px solid #46443c; transition: background-color 200ms ease, border-color 200ms ease; } .ds-wire-node:hover::before { background: #ffb800; } .ds-wire-node:hover .ds-wire-dot { background: #ffb800; border-color: #ffb800; } .ds-label { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8f8d84; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Signal Grid",
+    "overview": "F1Portal's driver archive borrows its visual grammar from two real F1 artifacts at once: the traffic-signal red/amber/green of the sport's own start lights, and the wiring-schematic precision of a timing-tower readout. The system refuses the generic sports-stats template in favor of a flat, near-black instrument panel where every fact on a driver's page is drawn as a connection on a spine, not a box on a grid. Color is disciplined to the point of austerity: red, amber, and green exist nowhere as decoration. They appear only to communicate state — a hovered row, an active connector, a live-status indicator.",
+    "keyCharacteristics": [
+      "Flat black base, zero shadows, zero glow — depth comes from rule-lines and contrast, never blur",
+      "Signal red/amber/green reserved exclusively for interaction state, never for identity or decoration",
+      "Monospace exclusively for data — never as a \"technical\" costume",
+      "Sharp corners throughout; the only circles in the system are schematic connector nodes"
+    ],
+    "rules": [
+      { "name": "The State-Only Rule", "body": "Red, amber, and green never appear on a page at rest. If a color shows without the user having done anything, it's a bug, not a feature.", "section": "colors" },
+      { "name": "The Measurement Rule", "body": "Monospace marks a value as measured — a code, a count, a date. It never appears on prose just to look technical.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "No box-shadow carries color, ever. Elevation state is communicated by border-color and background-tint changes only.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep red/amber/green exclusively tied to interaction or genuine system status.",
+      "Do use monospace only for codes, counts, and dates.",
+      "Do render missing/null data as a plain hyphen (-).",
+      "Do draw icons as 1.5px-stroke inline SVG, matching the wire motif's line weight."
+    ],
+    "donts": [
+      "Don't add box-shadow of any color, blurred or not.",
+      "Don't add border-radius to containers, buttons, or inputs.",
+      "Don't use Unicode arrows or emoji as icons.",
+      "Don't reintroduce the em-dash as an empty-value placeholder."
+    ]
+  }
+}

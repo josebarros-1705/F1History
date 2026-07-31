@@ -2,7 +2,7 @@
   <CodeCoverage>
     <ModulePaths>
       <Exclude>
-        <ModulePath>.*F1History\.Tests\.dll$</ModulePath>
+        <ModulePath>.*F1Portal\.Tests\.dll$</ModulePath>
       </Exclude>
     </ModulePaths>
   </CodeCoverage>
