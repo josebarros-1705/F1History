@@ -12,7 +12,7 @@ React + Vite + TypeScript (frontend, new `client/` app), consuming a .NET 10 Min
 
 ## Users
 
-Deep-history F1 researchers and enthusiasts — visitors who want to explore decades of Formula 1 history in depth: comparing eras, drivers, and stats across seasons, not just a single quick lookup.
+F1 enthusiasts generally — from someone checking when the next race is and where the championship stands, through to deep-history researchers comparing eras, drivers, and stats across seasons. The current season is a legitimate entry point, not a lesser use case; history is what keeps people there.
 
 ## Product Purpose
 
@@ -28,10 +28,11 @@ A public read-only web app for now (no login/auth). Backend already has a workin
 
 ## Capabilities and Constraints
 
-- Confirmed: read-only public browsing is the whole scope of the first frontend milestone (drivers list + detail).
+- Confirmed: read-only public browsing is the whole scope of the frontend through the first milestones (drivers list + detail, then the homepage).
 - Confirmed: real data, not mock/placeholder — the Drivers slice already round-trips against Jolpica-F1's actual historical dataset (881 drivers imported and verified).
-- Undecided: the data source and shape for *current* championship/standings data (not yet built on the backend).
-- Undecided: exact scope/order of remaining slices (races, constructors, standings, results).
+- Confirmed: *current* championship/standings data comes from Jolpica-F1 as well — calendar, session times, driver and constructor standings, and race winners are all available and verified against the live API (spec FPL-002). Track layout geometry is the one gap Jolpica does not cover; it comes from the MIT-licensed `bacinger/f1-circuits` GeoJSON dataset.
+- Confirmed: the next slices are races, circuits, and standings, built together as the homepage's data layer (spec FPL-002). Data is imported into the project's own PostgreSQL on a schedule rather than proxied live.
+- Undecided: scope/order of the slices after that (constructors, full results, a Tracks page, season browsing).
 
 ## Brand Commitments
 
@@ -39,11 +40,13 @@ Name: **F1Portal** (renamed from F1History mid-project specifically because the 
 
 ## Evidence on Hand
 
-Real historical F1 driver data via the Jolpica-F1 API (`https://api.jolpi.ca/ergast/f1/`), already imported and serving from the project's own PostgreSQL database. No testimonials, customer data, or press — none should be fabricated. No current-season/live data source integrated yet.
+Real historical F1 driver data via the Jolpica-F1 API (`https://api.jolpi.ca/ergast/f1/`), already imported and serving from the project's own PostgreSQL database. No testimonials, customer data, or press — none should be fabricated.
+
+Current-season data is verified available from the same API but not yet integrated: the calendar returns rounds with circuits, dates, UTC times and full session schedules; driver and constructor standings return positions, points and wins; and race winners are queryable per circuit across all history (1172 races, 78 circuits, 1163 winners recorded since 1950). Track outlines come from `bacinger/f1-circuits` (MIT, 40 circuits). Building on this is spec FPL-002.
 
 ## Product Principles
 
 1. Real data only — no placeholder/mock content in shipped UI, ever.
 2. Browsing experience is the product's actual differentiator — treat it as the thing worth the most craft, not an afterthought over the data.
-3. Depth-first: design for a visitor exploring history across eras/seasons, not just a single glanceable stat.
+3. Glanceable on arrival, deep on pursuit: a visitor should get the current state of the sport immediately, and every surface should offer a way further into the history behind it. Depth is the reward, not the entry fee.
 4. Ship read-only public surfaces first; auth/write features are a deliberately separate, later phase.

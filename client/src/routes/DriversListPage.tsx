@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getDrivers, type DriverSummary } from '../api/client'
-import { ArrowLeftIcon, ArrowRightIcon } from '../components/icons'
+import { ChevronLeftIcon, ChevronRightIcon } from '../components/icons'
 import './DriversListPage.css'
 
 const PAGE_SIZE = 50
+const SKELETON_ROWS = 10
 
 export function DriversListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -39,88 +40,109 @@ export function DriversListPage() {
 
   function goToPage(next: number) {
     setSearchParams(next === 1 ? {} : { page: String(next) })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <main className="drivers-list">
-      <div className="drivers-list__masthead">
-        <h1 className="drivers-list__title">Drivers</h1>
-        <span className="mono drivers-list__count">
-          {totalCount > 0 ? `${totalCount} ENTRIES` : '—'}
-        </span>
+    <main className="drivers">
+      <div className="drivers__intro rise">
+        <h1 className="drivers__title">Drivers</h1>
+        <p className="drivers__subtitle">
+          {totalCount > 0
+            ? `${totalCount.toLocaleString('en-GB')} drivers, 1950 to present`
+            : 'Every driver to have entered a world championship race'}
+        </p>
       </div>
 
       {error && (
-        <p className="drivers-list__error" role="alert">
-          Could not load drivers — {error}
-        </p>
+        <div className="drivers__notice drivers__notice--error rise" role="alert">
+          <strong>Could not load drivers.</strong>
+          <span className="muted">{error}</span>
+        </div>
       )}
-
-      {!error && !items && <p className="drivers-list__loading label">Loading roster…</p>}
 
       {!error && items && items.length === 0 && (
-        <p className="drivers-list__empty">
-          No drivers found. Run <code className="mono">POST /api/drivers/import</code> to
-          populate the archive.
-        </p>
+        <div className="drivers__notice rise">
+          <strong>The archive is empty.</strong>
+          <span className="muted">
+            Run <code className="mono">POST /api/drivers/import</code> to populate it.
+          </span>
+        </div>
       )}
 
-      {!error && items && items.length > 0 && (
-        <>
-          <div className="drivers-list__grid" role="table">
-            <div className="drivers-list__row drivers-list__row--head label" role="row">
-              <span role="columnheader">Code</span>
-              <span role="columnheader">Driver</span>
-              <span className="drivers-list__nationality" role="columnheader">
-                Nationality
-              </span>
-              <span role="columnheader">№</span>
-            </div>
-            {items.map((driver) => (
-              <Link
-                key={driver.driverId}
-                to={`/drivers/${driver.driverId}`}
-                className="drivers-list__row drivers-list__row--data"
-                role="row"
-              >
-                <span className="mono drivers-list__code" role="cell">
-                  {driver.code ?? '-'}
-                </span>
-                <span role="cell">
-                  {driver.givenName} <strong>{driver.familyName}</strong>
-                </span>
-                <span className="drivers-list__nationality" role="cell">
-                  {driver.nationality ?? '-'}
-                </span>
-                <span className="mono" role="cell">
-                  {driver.permanentNumber ?? '-'}
-                </span>
-              </Link>
-            ))}
+      {!error && (items === null || items.length > 0) && (
+        <div className="drivers__table">
+          <div className="drivers__row drivers__head" aria-hidden="true">
+            <span>Code</span>
+            <span>Driver</span>
+            <span className="drivers__nationality">Nationality</span>
+            <span className="drivers__number">No.</span>
+            <span className="drivers__chevron" />
           </div>
 
-          <nav className="drivers-list__pager" aria-label="Pagination">
-            <button
-              type="button"
-              onClick={() => goToPage(page - 1)}
-              disabled={page <= 1}
-              className="drivers-list__pager-btn"
-            >
-              <ArrowLeftIcon /> PREV
-            </button>
-            <span className="mono drivers-list__pager-count">
-              {String(page).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
-            </span>
-            <button
-              type="button"
-              onClick={() => goToPage(page + 1)}
-              disabled={page >= totalPages}
-              className="drivers-list__pager-btn"
-            >
-              NEXT <ArrowRightIcon />
-            </button>
-          </nav>
-        </>
+          {items === null ? (
+            <div className="drivers__list">
+              {Array.from({ length: SKELETON_ROWS }, (_, index) => (
+                <div
+                  key={index}
+                  className="drivers__row drivers__row--skeleton"
+                  style={{ '--i': index } as CSSProperties}
+                >
+                  <span className="skeleton skeleton--code" />
+                  <span className="skeleton skeleton--name" />
+                  <span className="skeleton skeleton--nat drivers__nationality" />
+                  <span className="skeleton skeleton--num drivers__number" />
+                  <span className="drivers__chevron" />
+                </div>
+              ))}
+              <span className="visually-hidden" role="status">
+                Loading drivers
+              </span>
+            </div>
+          ) : (
+            <ul className="drivers__list" key={page}>
+              {items.map((driver, index) => (
+                <li key={driver.driverId} style={{ '--i': index } as CSSProperties}>
+                  <Link to={`/drivers/${driver.driverId}`} className="drivers__row drivers__link">
+                    <span className="mono drivers__code">{driver.code ?? '—'}</span>
+                    <span className="drivers__name">
+                      {driver.givenName} <strong>{driver.familyName}</strong>
+                    </span>
+                    <span className="drivers__nationality">{driver.nationality ?? '—'}</span>
+                    <span className="mono drivers__number">{driver.permanentNumber ?? '—'}</span>
+                    <ChevronRightIcon className="drivers__chevron" size={14} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
+      {!error && items && items.length > 0 && totalPages > 1 && (
+        <nav className="pager" aria-label="Pagination">
+          <button
+            type="button"
+            onClick={() => goToPage(page - 1)}
+            disabled={page <= 1}
+            className="pager__btn"
+          >
+            <ChevronLeftIcon size={14} />
+            Previous
+          </button>
+          <span className="pager__status">
+            Page <span className="mono">{page}</span> of <span className="mono">{totalPages}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => goToPage(page + 1)}
+            disabled={page >= totalPages}
+            className="pager__btn"
+          >
+            Next
+            <ChevronRightIcon size={14} />
+          </button>
+        </nav>
       )}
     </main>
   )

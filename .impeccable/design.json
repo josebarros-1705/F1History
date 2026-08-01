@@ -1,80 +1,150 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-07-31T17:20:00Z",
+  "generatedAt": "2026-07-31T20:55:00Z",
   "title": "Design System: F1Portal",
   "extensions": {
     "colorMeta": {
-      "bg": { "role": "neutral", "displayName": "Void Black", "canonical": "#0a0a0a", "tonalRamp": ["#000000", "#0a0a0a", "#131311", "#1f1f1c", "#3a3a35", "#5c5b54", "#8f8d84", "#f5f4ef"] },
-      "text": { "role": "neutral", "displayName": "Paper", "canonical": "#f5f4ef", "tonalRamp": ["#0a0a0a", "#2c2b26", "#46443c", "#5c5b54", "#8f8d84", "#c4c2ba", "#e2e0d8", "#f5f4ef"] },
-      "signal-red": { "role": "primary", "displayName": "Signal Red", "canonical": "#e10600", "tonalRamp": ["#2b0000", "#4d0100", "#7a0200", "#a90300", "#e10600", "#f13a2e", "#f77b6e", "#fcbdb5"] },
-      "signal-amber": { "role": "secondary", "displayName": "Signal Amber", "canonical": "#ffb800", "tonalRamp": ["#332400", "#5c4000", "#8a5f00", "#b87e00", "#ffb800", "#ffc933", "#ffdb80", "#ffedc2"] },
-      "signal-green": { "role": "tertiary", "displayName": "Signal Green", "canonical": "#00d26a", "tonalRamp": ["#002915", "#004c27", "#007339", "#009b4c", "#00d26a", "#33da85", "#80e9b4", "#c2f5da"] }
+      "bg": { "role": "neutral", "displayName": "Warm Paper", "canonical": "#fbfbfa", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#e7e6e3", "#fbfbfa"] },
+      "surface": { "role": "neutral", "displayName": "Card White", "canonical": "#ffffff", "tonalRamp": ["#191920", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#f4f4f2", "#ffffff"] },
+      "surface-hover": { "role": "neutral", "displayName": "Hover Wash", "canonical": "#f4f4f2", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#f4f4f2", "#ffffff"] },
+      "text": { "role": "neutral", "displayName": "Ink", "canonical": "#16161a", "tonalRamp": ["#000000", "#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#fbfbfa"] },
+      "text-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#6b6b73", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#c2c2c8", "#e7e6e3", "#fbfbfa"] },
+      "text-subtle": { "role": "neutral", "displayName": "Subtle Ink", "canonical": "#9a9aa2", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#c2c2c8", "#e7e6e3", "#fbfbfa"] },
+      "border": { "role": "neutral", "displayName": "Hairline", "canonical": "#e7e6e3", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#e7e6e3", "#fbfbfa"] },
+      "border-strong": { "role": "neutral", "displayName": "Hairline Strong", "canonical": "#d4d3cf", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#e7e6e3", "#fbfbfa"] },
+      "accent": { "role": "primary", "displayName": "Archive Red", "canonical": "#c8102e", "tonalRamp": ["#2b0308", "#4f0612", "#7a0a1c", "#a30d25", "#c8102e", "#e34155", "#f0808d", "#f9c4cb"] },
+      "accent-hover": { "role": "primary", "displayName": "Archive Red Deep", "canonical": "#a30d25", "tonalRamp": ["#2b0308", "#4f0612", "#7a0a1c", "#a30d25", "#c8102e", "#e34155", "#f0808d", "#f9c4cb"] },
+      "skeleton": { "role": "neutral", "displayName": "Skeleton Base", "canonical": "#eeedea", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#eeedea", "#f8f8f6"] },
+      "skeleton-sheen": { "role": "neutral", "displayName": "Skeleton Sheen", "canonical": "#f8f8f6", "tonalRamp": ["#16161a", "#2a2a2d", "#45454a", "#6b6b73", "#9a9aa2", "#d4d3cf", "#eeedea", "#f8f8f6"] },
+      "dark-bg": { "role": "neutral", "displayName": "Charcoal", "canonical": "#121215", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#26262e", "#383842", "#75757e", "#f2f2f0"] },
+      "dark-surface": { "role": "neutral", "displayName": "Charcoal Lifted", "canonical": "#191920", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#20202a", "#383842", "#75757e", "#f2f2f0"] },
+      "dark-surface-hover": { "role": "neutral", "displayName": "Charcoal Hover", "canonical": "#20202a", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#20202a", "#383842", "#75757e", "#f2f2f0"] },
+      "dark-text": { "role": "neutral", "displayName": "Soft White", "canonical": "#f2f2f0", "tonalRamp": ["#121215", "#191920", "#26262e", "#383842", "#75757e", "#a1a1aa", "#d2d2d4", "#f2f2f0"] },
+      "dark-text-muted": { "role": "neutral", "displayName": "Muted Slate", "canonical": "#a1a1aa", "tonalRamp": ["#121215", "#191920", "#26262e", "#383842", "#75757e", "#a1a1aa", "#d2d2d4", "#f2f2f0"] },
+      "dark-text-subtle": { "role": "neutral", "displayName": "Subtle Slate", "canonical": "#75757e", "tonalRamp": ["#121215", "#191920", "#26262e", "#383842", "#75757e", "#a1a1aa", "#d2d2d4", "#f2f2f0"] },
+      "dark-border": { "role": "neutral", "displayName": "Charcoal Hairline", "canonical": "#26262e", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#26262e", "#383842", "#75757e", "#f2f2f0"] },
+      "dark-border-strong": { "role": "neutral", "displayName": "Charcoal Hairline Strong", "canonical": "#383842", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#26262e", "#383842", "#75757e", "#f2f2f0"] },
+      "dark-accent": { "role": "primary", "displayName": "Signal Rose", "canonical": "#ff4d5e", "tonalRamp": ["#33070d", "#5c0d18", "#8a1423", "#b81b30", "#e5253f", "#ff4d5e", "#ff8b96", "#ffc9ce"] },
+      "dark-accent-hover": { "role": "primary", "displayName": "Signal Rose Light", "canonical": "#ff7280", "tonalRamp": ["#33070d", "#5c0d18", "#8a1423", "#b81b30", "#e5253f", "#ff4d5e", "#ff8b96", "#ffc9ce"] },
+      "dark-skeleton": { "role": "neutral", "displayName": "Charcoal Skeleton", "canonical": "#202028", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#202028", "#2a2a34", "#75757e", "#f2f2f0"] },
+      "dark-skeleton-sheen": { "role": "neutral", "displayName": "Charcoal Skeleton Sheen", "canonical": "#2a2a34", "tonalRamp": ["#000000", "#0a0a0c", "#121215", "#191920", "#202028", "#2a2a34", "#75757e", "#f2f2f0"] }
     },
     "typographyMeta": {
-      "label": { "displayName": "Label", "purpose": "Column headers, field labels, button text — uppercase, tracked." },
-      "title": { "displayName": "Title", "purpose": "Page-level headings only." },
-      "body": { "displayName": "Body", "purpose": "Driver names, prose values." },
-      "data": { "displayName": "Data", "purpose": "Codes, numbers, dates — anything measured or counted." }
+      "heading": { "displayName": "Heading", "purpose": "Page titles and notice headlines. Sentence case, tight tracking, never uppercase." },
+      "body": { "displayName": "Body", "purpose": "Driver names, labels, prose values, control text." },
+      "data": { "displayName": "Data", "purpose": "Driver codes, car numbers, and slug identifiers — anything that is a code rather than a word." }
     },
-    "shadows": [],
+    "shadows": [
+      { "name": "shadow-sm", "value": "0 1px 2px rgba(22, 22, 26, 0.05)", "purpose": "The only shadow currently in use: seats the driver photo frame against the page. Dark theme swaps to rgba(0, 0, 0, 0.4)." },
+      { "name": "shadow", "value": "0 4px 16px -4px rgba(22, 22, 26, 0.1)", "purpose": "Defined for future floating surfaces (menus, popovers). Currently unused — the system is deliberately near-flat." }
+    ],
     "motion": [
-      { "name": "state-transition", "value": "150ms ease", "purpose": "Border-color and background-tint shifts on hover/focus. The only motion in the system." }
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Decelerates hard, so a 200ms move reads as settled rather than stopped. Used for anything that travels." },
+      { "name": "ease", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Colour and opacity changes." },
+      { "name": "dur-fast", "value": "140ms", "purpose": "Hover feedback on controls and rows." },
+      { "name": "dur", "value": "220ms", "purpose": "State changes: chevron travel, accent-edge wipe, icon swap." },
+      { "name": "dur-slow", "value": "380ms", "purpose": "Entrance animations — content fade-and-rise, photo fade-up." },
+      { "name": "stagger-row", "value": "22ms, capped at 400ms", "purpose": "Per-row entrance delay in the roster. The cap is normative: uncapped stagger makes a 50-row page feel broken." },
+      { "name": "stagger-fact", "value": "55ms, offset 80ms", "purpose": "Per-row entrance delay in the driver detail fact list." },
+      { "name": "theme-switch", "value": "260ms", "purpose": "Window during which a global colour transition is enabled via a .theme-switching class on <html>. Outside it, hovers stay instant." }
     ],
     "breakpoints": [
-      { "name": "mobile", "value": "640px" }
+      { "name": "mobile", "value": "640px" },
+      { "name": "shell", "value": "760px" }
     ]
   },
   "components": [
     {
+      "name": "Roster Row",
+      "kind": "custom",
+      "refersTo": "row-link",
+      "description": "One driver in the archive list. No card shell — a grid row on a shared surface, separated by hairlines, with an accent edge and chevron that appear on hover.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-code\">VER</span><span class=\"ds-row-name\">Max <strong>Verstappen</strong></span><span class=\"ds-row-nat\">Dutch</span><span class=\"ds-row-num\">33</span><svg class=\"ds-row-chevron\" width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3l5 5-5 5\"/></svg></a>",
+      "css": ".ds-row { position: relative; display: grid; grid-template-columns: 3.5rem minmax(7rem, 17rem) 1fr 3.5rem 1rem; align-items: center; gap: 1rem; padding: 0.75rem 1.25rem; background: var(--surface); color: var(--text); font-size: 0.9375rem; text-decoration: none; border-bottom: 1px solid var(--border); transition: background-color 140ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-row::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent); transform: scaleY(0); transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover, .ds-row:focus-visible { background: var(--surface-hover); } .ds-row:hover::before, .ds-row:focus-visible::before { transform: scaleY(1); } .ds-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .ds-row-code { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--text-muted); } .ds-row-name strong { font-weight: 600; } .ds-row-nat { font-size: 0.875rem; color: var(--text-muted); } .ds-row-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8125rem; color: var(--text-muted); text-align: right; } .ds-row-chevron { color: var(--text-subtle); opacity: 0; transform: translateX(-4px); transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:hover .ds-row-chevron, .ds-row:focus-visible .ds-row-chevron { opacity: 1; transform: none; }"
+    },
+    {
       "name": "Pagination Button",
       "kind": "button",
       "refersTo": "pager-btn",
-      "description": "PREV/NEXT roster navigation. Sharp rectangle, state-only red hover.",
-      "html": "<button class=\"ds-pager-btn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 8H3M7 4 3 8l4 4\"/></svg> PREV</button>",
-      "css": ".ds-pager-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: none; border: 1px solid #46443c; color: #f5f4ef; font-family: Archivo, sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.06em; padding: 0.5rem 1rem; cursor: pointer; transition: border-color 150ms ease, color 150ms ease; } .ds-pager-btn:hover:not(:disabled) { border-color: #e10600; color: #e10600; } .ds-pager-btn:disabled { color: #5c5b54; border-color: #2c2b26; cursor: not-allowed; }"
+      "description": "Previous/Next roster navigation. Rounded rectangle with a chevron; scales down on press. Disabled at the range boundaries.",
+      "html": "<button class=\"ds-pager\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 3 5 8l5 5\"/></svg>Previous</button> <button class=\"ds-pager\">Next<svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3l5 5-5 5\"/></svg></button> <button class=\"ds-pager\" disabled>Previous</button>",
+      "css": ".ds-pager { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: border-color 140ms cubic-bezier(0.4, 0, 0.2, 1), background-color 140ms cubic-bezier(0.4, 0, 0.2, 1), color 140ms cubic-bezier(0.4, 0, 0.2, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-pager:hover:not(:disabled) { border-color: var(--border-strong); background: var(--surface-hover); } .ds-pager:active:not(:disabled) { transform: scale(0.97); } .ds-pager:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-pager:disabled { color: var(--text-subtle); background: transparent; cursor: not-allowed; }"
     },
     {
-      "name": "Roster Row",
-      "kind": "custom",
-      "refersTo": "row-hover",
-      "description": "One driver in the archive list. No card shell — a grid row separated by a hairline.",
-      "html": "<a class=\"ds-roster-row\" href=\"#\"><span class=\"ds-mono\">VER</span><span>Max <strong>Verstappen</strong></span><span>Dutch</span><span class=\"ds-mono\">3</span></a>",
-      "css": ".ds-roster-row { display: grid; grid-template-columns: 4.5rem 1fr 8rem 3.5rem; align-items: center; gap: 1rem; padding: 0.75rem 0.5rem; border-bottom: 1px solid #2c2b26; text-decoration: none; color: #f5f4ef; transition: border-color 150ms ease, background-color 150ms ease; } .ds-roster-row:hover, .ds-roster-row:focus-visible { border-bottom-color: #ffb800; background: color-mix(in srgb, #ffb800 6%, transparent); } .ds-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }"
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Circular header control that flips light/dark. Sun and moon share one grid cell and rotate through each other so the button never reflows.",
+      "html": "<button class=\"ds-toggle\" aria-label=\"Switch to dark theme\"><span class=\"ds-toggle-icon ds-toggle-moon\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z\"/></svg></span><span class=\"ds-toggle-icon ds-toggle-sun\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"8\" r=\"3.25\"/><path d=\"M8 1v1.5M8 13.5V15M15 8h-1.5M2.5 8H1M12.95 3.05l-1.06 1.06M4.11 11.89l-1.06 1.06M12.95 12.95l-1.06-1.06M4.11 4.11 3.05 3.05\"/></svg></span></button>",
+      "css": ".ds-toggle { position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--text-muted); cursor: pointer; transition: color 140ms cubic-bezier(0.4, 0, 0.2, 1), border-color 140ms cubic-bezier(0.4, 0, 0.2, 1), background-color 140ms cubic-bezier(0.4, 0, 0.2, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-toggle:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); } .ds-toggle:active { transform: scale(0.92); } .ds-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-toggle-icon { grid-area: 1 / 1; display: inline-flex; transition: opacity 220ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-toggle-moon { opacity: 1; transform: rotate(0deg) scale(1); } .ds-toggle-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }"
     },
     {
-      "name": "Wire Node",
+      "name": "Fact Row",
       "kind": "custom",
-      "refersTo": "wire-node",
-      "description": "The signature component: one fact on a driver's schematic spine. A hollow connector dot joined to its label by a horizontal tick, lighting amber on hover.",
-      "html": "<div class=\"ds-wire-node\"><span class=\"ds-wire-dot\"></span><span class=\"ds-label\">CODE</span><span class=\"ds-mono\">VER</span></div>",
-      "css": ".ds-wire-node { position: relative; display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; gap: 1rem; } .ds-wire-node::before { content: ''; position: absolute; left: -1.5rem; top: 0.44rem; width: 1.5rem; height: 1px; background: #46443c; transition: background-color 200ms ease; } .ds-wire-dot { position: absolute; left: calc(-1.5rem - 4px); top: calc(0.44rem - 4px); width: 9px; height: 9px; border-radius: 50%; background: #0a0a0a; border: 1px solid #46443c; transition: background-color 200ms ease, border-color 200ms ease; } .ds-wire-node:hover::before { background: #ffb800; } .ds-wire-node:hover .ds-wire-dot { background: #ffb800; border-color: #ffb800; } .ds-label { font-weight: 600; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8f8d84; }"
+      "refersTo": "detail-fact",
+      "description": "One label/value pair on a driver page, rendered as a dl row. Replaces the old schematic 'wire' with connector nodes. Staggers in at 55ms per row.",
+      "html": "<dl class=\"ds-facts\"><div class=\"ds-fact\"><dt class=\"ds-fact-label\">Code</dt><dd class=\"ds-fact-value ds-fact-mono\">VER</dd></div><div class=\"ds-fact\"><dt class=\"ds-fact-label\">Car number</dt><dd class=\"ds-fact-value ds-fact-mono\">33</dd></div><div class=\"ds-fact\"><dt class=\"ds-fact-label\">Born</dt><dd class=\"ds-fact-value\">30 September 1997</dd></div></dl>",
+      "css": ".ds-facts { margin: 0; padding: 0; } .ds-fact { display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); } .ds-fact-label { margin: 0; color: var(--text-muted); font-size: 0.875rem; } .ds-fact-value { margin: 0; color: var(--text); font-size: 0.9375rem; } .ds-fact-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }"
+    },
+    {
+      "name": "Reference Link",
+      "kind": "custom",
+      "refersTo": "reference-link",
+      "description": "Outbound link to the driver's source page. Shows the bare hostname beside the label; the arrow travels up-right on hover.",
+      "html": "<a class=\"ds-ref\" href=\"#\"><span class=\"ds-ref-label\">Read more</span><span class=\"ds-ref-host\">en.wikipedia.org</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 4h6v6M12 4 4 12\"/></svg></a>",
+      "css": ".ds-ref { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-size: 0.875rem; text-decoration: none; transition: border-color 140ms cubic-bezier(0.4, 0, 0.2, 1), background-color 140ms cubic-bezier(0.4, 0, 0.2, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ref:hover { border-color: var(--border-strong); background: var(--surface-hover); transform: translateY(-1px); } .ds-ref:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-ref-label { font-weight: 500; } .ds-ref-host { color: var(--text-subtle); } .ds-ref svg { color: var(--text-subtle); transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-ref:hover svg { transform: translate(2px, -2px); }"
+    },
+    {
+      "name": "Skeleton Row",
+      "kind": "custom",
+      "refersTo": "skeleton",
+      "description": "Loading placeholder in the exact geometry of a roster row, so nothing shifts when data lands. A sheen sweeps right-to-left on a 1.4s loop. Never a spinner.",
+      "html": "<div class=\"ds-skel-row\"><span class=\"ds-skel\" style=\"width:2.25rem\"></span><span class=\"ds-skel\" style=\"width:11rem\"></span><span class=\"ds-skel\" style=\"width:4.5rem\"></span><span class=\"ds-skel\" style=\"width:1.25rem;margin-left:auto\"></span></div>",
+      "css": ".ds-skel-row { display: grid; grid-template-columns: 3.5rem minmax(7rem, 17rem) 1fr 3.5rem; align-items: center; gap: 1rem; padding: 0.75rem 1.25rem; background: var(--surface); border-bottom: 1px solid var(--border); } .ds-skel { display: block; height: 0.75rem; border-radius: 999px; background: linear-gradient(90deg, var(--skeleton) 25%, var(--skeleton-sheen) 50%, var(--skeleton) 75%) 0 0 / 200% 100%; animation: ds-sheen 1.4s linear infinite; } @keyframes ds-sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Sticky, blur-backed header. Wordmark with the accent on 'F1' only, a muted tagline, and the theme toggle. Constrained to the shared --shell width so it aligns with page content.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-inner\"><a class=\"ds-mark\" href=\"#\"><span class=\"ds-mark-accent\">F1</span> Portal</a><div class=\"ds-header-actions\"><span class=\"ds-header-tag\">Driver archive</span></div></div></header>",
+      "css": ".ds-header { position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--border); } .ds-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 760px; margin: 0 auto; padding: 1rem 2rem; } .ds-mark { font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; transition: opacity 140ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-mark:hover { opacity: 0.7; } .ds-mark-accent { color: var(--accent); } .ds-header-actions { display: flex; align-items: center; gap: 1rem; } .ds-header-tag { color: var(--text-subtle); font-size: 0.8125rem; white-space: nowrap; }"
     }
   ],
   "narrative": {
-    "northStar": "Signal Grid",
-    "overview": "F1Portal's driver archive borrows its visual grammar from two real F1 artifacts at once: the traffic-signal red/amber/green of the sport's own start lights, and the wiring-schematic precision of a timing-tower readout. The system refuses the generic sports-stats template in favor of a flat, near-black instrument panel where every fact on a driver's page is drawn as a connection on a spine, not a box on a grid. Color is disciplined to the point of austerity: red, amber, and green exist nowhere as decoration. They appear only to communicate state — a hovered row, an active connector, a live-status indicator.",
+    "northStar": "Quiet Reference",
+    "overview": "F1Portal is a reference archive, and it should feel like one: a calm reading surface, generous spacing, and type doing nearly all the work. The previous system (\"Signal Grid\") borrowed the vocabulary of a pit-wall telemetry readout — pure black, neon red/amber/green state colours, uppercase tracked labels, a schematic \"wire\" connecting each fact. That vocabulary reads as a racing game HUD rather than as a reference tool, and it was replaced wholesale.\n\nThe replacement earns its polish through restraint and motion instead of through chrome. There is one accent colour, used sparingly. There are no neon state colours. Nothing is uppercase-tracked. What makes it feel finished is that every change of state — a hover, a page load, a theme flip — is eased rather than switched.",
     "keyCharacteristics": [
-      "Flat black base, zero shadows, zero glow — depth comes from rule-lines and contrast, never blur",
-      "Signal red/amber/green reserved exclusively for interaction state, never for identity or decoration",
-      "Monospace exclusively for data — never as a \"technical\" costume",
-      "Sharp corners throughout; the only circles in the system are schematic connector nodes"
+      "Two fully-tuned themes (light default, dark counterpart), driven by [data-theme] on <html>",
+      "One accent red, used for links, focus, and the wordmark — never as decoration or fill",
+      "Sentence case everywhere; monospace reserved for codes, numbers, and identifiers",
+      "Soft rounding (6–14px) and hairline borders; a single very soft shadow, only under photos"
     ],
     "rules": [
-      { "name": "The State-Only Rule", "body": "Red, amber, and green never appear on a page at rest. If a color shows without the user having done anything, it's a bug, not a feature.", "section": "colors" },
-      { "name": "The Measurement Rule", "body": "Monospace marks a value as measured — a code, a count, a date. It never appears on prose just to look technical.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "No box-shadow carries color, ever. Elevation state is communicated by border-color and background-tint changes only.", "section": "elevation" }
+      { "name": "The Pre-Paint Rule", "body": "The theme must be resolved in index.html, not in React. Any theme decision that waits for hydration is a visible flash, which is the one unforgivable defect in a two-theme system.", "section": "themes" },
+      { "name": "The Token-Only Rule", "body": "A component that hard-codes a hex value is broken in one of the two themes by definition.", "section": "themes" },
+      { "name": "The One-Accent Rule", "body": "There is no secondary or tertiary accent. If something needs to stand out and red is already taken, it needs hierarchy — size, weight, or space — not another hue.", "section": "colors" },
+      { "name": "The Sentence-Case Rule", "body": "No uppercase-with-tracking labels. 'DRIVER ARCHIVE — 1950–PRESENT' is costume; 'Driver archive' is a label.", "section": "typography" },
+      { "name": "The Measurement Rule", "body": "Monospace marks a value as a code or count. It never appears on prose to look technical.", "section": "typography" },
+      { "name": "The Shared-Shell Rule", "body": "Header and page content read from --shell. A page that sets its own max-width breaks alignment with the wordmark above it.", "section": "layout" },
+      { "name": "The Capped-Column Rule", "body": "Data columns are capped (minmax(7rem, 17rem) on the driver name) rather than left as bare 1fr. An unbounded 1fr strands the next column against the far edge and opens a dead gap mid-row at desktop widths.", "section": "layout" },
+      { "name": "The Confirmation Rule", "body": "Every animation answers 'what just changed?'. Motion with no state change behind it — a looping accent, a decorative drift — does not belong.", "section": "motion" },
+      { "name": "The Capped-Stagger Rule", "body": "Any staggered list must cap its total delay. Per-item delay without a ceiling makes long lists feel broken.", "section": "motion" },
+      { "name": "The Reduced-Motion Rule", "body": "prefers-reduced-motion: reduce collapses every duration to 0.01ms globally, and the theme flip skips its transition class entirely. All of it must remain fully usable with motion off.", "section": "motion" }
     ],
     "dos": [
-      "Do keep red/amber/green exclusively tied to interaction or genuine system status.",
-      "Do use monospace only for codes, counts, and dates.",
-      "Do render missing/null data as a plain hyphen (-).",
-      "Do draw icons as 1.5px-stroke inline SVG, matching the wire motif's line weight."
+      "Do read colours from tokens so both themes stay correct.",
+      "Do cap staggered animation delays.",
+      "Do use skeletons shaped like the real content, never spinners.",
+      "Do render missing data as an em dash (—).",
+      "Do leave a photo slot entirely absent when no real source exists — no placeholder, no silhouette, no generated stand-in."
     ],
     "donts": [
-      "Don't add box-shadow of any color, blurred or not.",
-      "Don't add border-radius to containers, buttons, or inputs.",
-      "Don't use Unicode arrows or emoji as icons.",
-      "Don't reintroduce the em-dash as an empty-value placeholder."
+      "Don't introduce a second accent colour.",
+      "Don't use uppercase tracked labels.",
+      "Don't animate anything that isn't confirming a state change.",
+      "Don't resolve the theme in React — it must be settled before first paint.",
+      "Don't reintroduce pure black (#000–#0a0a0a) as the dark background; #121215 with a lifted surface is what keeps the dark theme from reading as a game HUD."
     ]
   }
 }

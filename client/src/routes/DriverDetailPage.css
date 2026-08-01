@@ -1,204 +1,233 @@
-.driver-detail {
+.detail {
   flex: 1;
-  padding: var(--space-8);
-  max-width: 720px;
   width: 100%;
+  max-width: var(--shell);
   margin: 0 auto;
+  padding: var(--space-10) var(--space-8) var(--space-16);
 }
 
-.driver-detail__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  color: var(--text-dim);
-  text-decoration: none;
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  margin-bottom: var(--space-8);
-  transition: color 150ms ease;
-}
-
-.driver-detail__back:hover {
-  color: var(--signal-amber);
-}
-
-.driver-detail__status {
-  color: var(--text-dim);
-  padding: var(--space-8) 0;
-}
-
-.driver-detail__status--error {
-  color: var(--signal-red);
-  font-weight: 600;
-}
-
-.driver-detail__header {
-  margin-bottom: var(--space-12);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--rule-bright);
-}
-
-.driver-detail__id {
-  display: block;
-  color: var(--text-dim);
-  font-size: 0.8125rem;
-  margin-bottom: var(--space-2);
-}
-
-.driver-detail__name {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 2rem;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-.driver-detail__name strong {
-  font-weight: 800;
-}
-
-.driver-detail__body {
-  margin-bottom: var(--space-12);
-}
-
-.driver-detail__body--with-photo {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: var(--space-8);
-  align-items: start;
-}
-
-/* Photo coverage is partial by design: only current-era drivers have a
-   source (OpenF1's official headshots). Historical drivers render no frame
-   at all rather than a placeholder, so --with-photo is the only layout
-   that reserves this column. */
-.driver-detail__photo-frame {
-  width: 200px;
-  height: 240px;
-  border: 1px solid var(--rule);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.driver-detail__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* The wired dossier: a schematic spine with connector nodes, one per fact.
-   --wire-reach is the horizontal distance from a node's own left edge back
-   to the spine; the connector line and dot both measure from that edge, so
-   they must share this one value or they drift apart at different rems. */
-.driver-detail__wire {
-  --wire-reach: calc(var(--space-8) - var(--space-2));
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-  padding-left: var(--space-8);
-}
-
-.driver-detail__wire::before {
-  content: '';
-  position: absolute;
-  left: var(--space-2);
-  top: 0.4rem;
-  bottom: 0.4rem;
-  width: 1px;
-  background: var(--rule-bright);
-}
-
-.driver-detail__node {
-  position: relative;
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  align-items: baseline;
-  gap: var(--space-4);
-}
-
-.driver-detail__node::before {
-  content: '';
-  position: absolute;
-  left: calc(-1 * var(--wire-reach));
-  top: 0.44rem;
-  width: var(--wire-reach);
-  height: 1px;
-  background: var(--rule-bright);
-  transition: background-color 200ms ease;
-}
-
-.driver-detail__node-dot {
-  position: absolute;
-  left: calc(-1 * var(--wire-reach) - 4px);
-  top: calc(0.44rem - 4px);
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1px solid var(--rule-bright);
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease;
-}
-
-.driver-detail__node:hover::before {
-  background: var(--signal-amber);
-}
-
-.driver-detail__node:hover .driver-detail__node-dot {
-  background: var(--signal-amber);
-  border-color: var(--signal-amber);
-}
-
-.driver-detail__node-value {
-  font-size: 1rem;
-}
-
-.driver-detail__reference {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--rule);
-  text-decoration: none;
-  color: var(--text);
-  width: fit-content;
-  max-width: 100%;
-  transition: border-color 150ms ease;
-}
-
-.driver-detail__reference:hover {
-  border-color: var(--signal-red);
-  color: var(--signal-red);
-}
-
-.driver-detail__reference-url {
+.detail__back {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  margin-bottom: var(--space-10);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease);
+  animation: fade-in var(--dur-slow) var(--ease) both;
+}
+
+.detail__back:hover {
+  color: var(--text);
+}
+
+.detail__back svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.detail__back:hover svg {
+  transform: translateX(-3px);
+}
+
+.detail__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border);
+}
+
+.detail__heading {
+  min-width: 0;
+}
+
+.detail__eyebrow {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+}
+
+.detail__name {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.detail__given {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.detail__family {
+  font-weight: 700;
+}
+
+/* Photography exists only for current-era drivers (OpenF1 headshots).
+   Historical drivers render no frame at all rather than a placeholder, so
+   the header simply collapses to a single column. */
+.detail__photo-frame {
+  flex-shrink: 0;
+  width: 112px;
+  height: 134px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--skeleton);
+  box-shadow: var(--shadow-sm);
+}
+
+.detail__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.detail__photo--loaded {
+  opacity: 1;
+  transform: none;
+}
+
+.detail__facts {
+  margin: 0;
+  padding: 0;
+}
+
+.detail__fact {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i, 0) * 55ms);
+}
+
+.detail__fact-label {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.detail__fact-value {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.detail__reference {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-8);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur) var(--ease-out);
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: 320ms;
+}
+
+.detail__reference:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.detail__reference-label {
+  font-weight: 500;
+}
+
+.detail__reference-host {
+  color: var(--text-subtle);
+}
+
+.detail__reference svg {
+  color: var(--text-subtle);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.detail__reference:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.detail__notice {
+  padding: var(--space-8) 0;
+}
+
+.detail__notice-title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.detail__notice-body {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.detail__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.detail__skeleton-eyebrow {
+  width: 6rem;
+  height: 0.625rem;
+}
+
+.detail__skeleton-name {
+  width: min(70%, 18rem);
+  height: 1.75rem;
+  margin-bottom: var(--space-6);
+}
+
+.detail__skeleton-row {
+  width: 100%;
+  height: 0.875rem;
 }
 
 @media (max-width: 640px) {
-  .driver-detail {
-    padding: var(--space-4);
+  .detail {
+    padding: var(--space-6) var(--space-4) var(--space-12);
   }
 
-  .driver-detail__name {
-    font-size: 1.5rem;
+  .detail__back {
+    margin-bottom: var(--space-6);
   }
 
-  .driver-detail__node {
-    grid-template-columns: 6rem 1fr;
+  .detail__name {
+    font-size: 1.625rem;
   }
 
-  .driver-detail__body--with-photo {
-    grid-template-columns: 1fr;
+  .detail__header {
+    gap: var(--space-4);
   }
 
-  .driver-detail__photo-frame {
-    width: 140px;
-    height: 168px;
+  .detail__photo-frame {
+    width: 88px;
+    height: 106px;
+  }
+
+  .detail__fact {
+    grid-template-columns: 7rem 1fr;
   }
 }

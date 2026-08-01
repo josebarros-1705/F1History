@@ -1,4 +1,5 @@
 using F1Portal.Api.Features.Drivers;
+using F1Portal.Api.Features.Drivers.Queries;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 

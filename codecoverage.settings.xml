@@ -5,5 +5,13 @@
         <ModulePath>.*F1Portal\.Tests\.dll$</ModulePath>
       </Exclude>
     </ModulePaths>
+    <!-- Source-generated files land under obj/ and are not ours to test. The OpenAPI XML
+         comment generator alone emits ~416 branches at ~1% coverage, which swamps the
+         measurement of hand-written code. -->
+    <Sources>
+      <Exclude>
+        <Source>.*[\\/]obj[\\/].*</Source>
+      </Exclude>
+    </Sources>
   </CodeCoverage>
 </Configuration>

@@ -1,5 +1,10 @@
 services:
   api:
+    # Opt-in only. The normal dev loop runs the API from Rider (or `dotnet run`) against
+    # the Postgres container, so a plain `docker compose up` must not also start a second,
+    # usually stale, copy of the API. Use `docker compose --profile container up` to run
+    # the fully containerised stack instead.
+    profiles: ["container"]
     build:
       context: .
       dockerfile: src/F1Portal.Api/Dockerfile
@@ -30,4 +35,10 @@ services:
       retries: 10
 
 volumes:
+  # Pinned to the pre-rename volume name. Renaming the project F1History ->
+  # F1Portal changed Compose's project prefix, so it silently provisioned an
+  # empty f1portal_postgres-data and orphaned the volume holding the imported
+  # 881 drivers. Without this, every start comes up with no Drivers table.
   postgres-data:
+    name: f1history_postgres-data
+    external: true

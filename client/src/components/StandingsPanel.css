@@ -1,0 +1,188 @@
+.standings {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.standings__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.standings__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.standings__season {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+.standings__tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding: 3px;
+  background-color: var(--surface-hover);
+  border-radius: var(--radius-sm);
+}
+
+.standings__tab {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.standings__tab:hover {
+  color: var(--text);
+}
+
+.standings__tab--active {
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.standings__tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.standings__note {
+  margin: var(--space-3) 0 0;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+.standings__scroll {
+  margin-top: var(--space-3);
+  overflow-y: auto;
+  overflow-x: auto;
+  max-height: 70vh;
+  scrollbar-width: thin;
+}
+
+.standings__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.standings__table th {
+  position: sticky;
+  top: 0;
+  padding: 0 var(--space-2) var(--space-2);
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.standings__table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.standings__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.standings__pos {
+  width: 1.5rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-subtle);
+}
+
+.standings__code {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* A bar rather than a dot: it reads as a team marker at a glance down a column of 22 rows,
+   where dots start to look like bullet points. */
+.standings__colour {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-right: var(--space-2);
+  /* On a 3px-wide bar this clamps to a pill, which is the intent — no off-scale value. */
+  border-radius: var(--radius-sm);
+  vertical-align: -1px;
+}
+
+.standings__code-col {
+  width: 4.5rem;
+}
+
+/* The given name recedes so the eye lands on the family name, which is how drivers are
+   referred to, without losing the full name. */
+.standings__driver {
+  white-space: nowrap;
+}
+
+.standings__given {
+  color: var(--text-muted);
+}
+
+.standings__family {
+  font-weight: 600;
+}
+
+.standings__team {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 12rem;
+}
+
+/* Scoped to the table so it outweighs `.standings__table th`, which sets text-align: left
+   for every header — without that, the Pts and Wins headings sat left of their own
+   right-aligned numbers. */
+.standings__table .standings__num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.standings__table th.standings__num {
+  /* Headings are not numerals; keep them in the UI face. */
+  font-family: var(--font-sans);
+}
+
+.standings__empty {
+  margin: var(--space-4) 0;
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+}
+
+@media (max-width: 1080px) {
+  .standings__scroll {
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .standings__team {
+    max-width: none;
+  }
+}

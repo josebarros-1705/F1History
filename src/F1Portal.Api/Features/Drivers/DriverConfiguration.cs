@@ -1,3 +1,4 @@
+using F1Portal.Api.Features.Drivers.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

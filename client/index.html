@@ -4,27 +4,35 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>F1Portal — Drivers</title>
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121215" media="(prefers-color-scheme: dark)" />
+    <title>F1 Portal — Drivers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <script>
+      // Resolve the theme before first paint so a dark-mode user never sees a
+      // white flash. Keep the storage key in sync with src/theme.ts.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('f1portal-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
   </head>
   <body>
-    <!--
-      THESIS: F1Portal's driver browsing refuses the generic sports-card
-      grid; every fact is a wired connection, not a boxed stat.
-      OWN-WORLD: Flat black / paper-white base. Signal red, amber, green used
-      only as state (selection, hover, active) — never decoration. Geometric
-      sans caps for labels/nav, monospace for codes/numbers. Thin rule-lines
-      wire related data together like a schematic.
-      STORY: A researcher scans a dense driver roster, opens one name, and
-      reads a "wired dossier" — every fact visibly connected to its
-      neighbors, like an engineering readout of a career, not a wiki infobox.
-      FIRST VIEWPORT: Dense modular-grid roster — name, code, nationality,
-      era — rule-lines linking rows. No cards, no avatars.
-      FORM: Signal Grid — Kraftwerk Man-Machine traffic-signal grid fused
-      with F1's own start-light semiotics. Grounded candidate 6
-      (Cartography) lost the direction roll. Seed key b7b9dbdb.
-      FINISH: unreviewed and undocumented is unfinished; this build ends
-      with the finish review, the verdict, and DESIGN.md.
-    -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
