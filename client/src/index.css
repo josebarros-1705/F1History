@@ -1,31 +1,114 @@
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-
 :root {
-  /* Signal Grid — base */
-  --bg: #0a0a0a;
-  --text: #f5f4ef;
-  --text-dim: #8f8d84;
-  --text-faint: #5c5b54;
-  --rule: #2c2b26;
-  --rule-bright: #46443c;
-
-  /* Signal Grid — state-only accents (never decorative) */
-  --signal-red: #e10600;
-  --signal-amber: #ffb800;
-  --signal-green: #00d26a;
-
-  --font-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-16: 4rem;
 
+  /* One content width for the header and every page, so the wordmark, the
+     page heading, and the table's left edge all sit on the same line. */
+  --shell: 760px;
+
+  /* The homepage's three columns cannot live in --shell. It is the one page with a
+     second measure — full-bleed, because two fixed rails plus a centre panel read as
+     stranded when boxed into a narrow column on a wide display. The header adopts it
+     there so the two still align. */
+  --shell-wide: 100%;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  /* Motion. `--ease-out` overshoots nothing but decelerates hard — it is what
+     makes a 200ms move read as "settled" rather than "stopped". */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+}
+
+/* Light is the default. The inline script in index.html stamps data-theme
+   before first paint, so this media query only covers the no-JS case. */
+:root,
+:root[data-theme='light'] {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-hover: #f4f4f2;
+  --text: #16161a;
+  --text-muted: #6b6b73;
+  --text-subtle: #9a9aa2;
+  --border: #e7e6e3;
+  --border-strong: #d4d3cf;
+  --accent: #c8102e;
+  --accent-hover: #a30d25;
+  --accent-wash: rgba(200, 16, 46, 0.07);
+  --skeleton: #eeedea;
+  --skeleton-sheen: #f8f8f6;
+  --shadow-sm: 0 1px 2px rgba(22, 22, 26, 0.05);
+  --shadow: 0 4px 16px -4px rgba(22, 22, 26, 0.1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121215;
+  --surface: #191920;
+  --surface-hover: #20202a;
+  --text: #f2f2f0;
+  --text-muted: #a1a1aa;
+  --text-subtle: #75757e;
+  --border: #26262e;
+  --border-strong: #383842;
+  --accent: #ff4d5e;
+  --accent-hover: #ff7280;
+  --accent-wash: rgba(255, 77, 94, 0.1);
+  --skeleton: #202028;
+  --skeleton-sheen: #2a2a34;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
   color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #121215;
+    --surface: #191920;
+    --surface-hover: #20202a;
+    --text: #f2f2f0;
+    --text-muted: #a1a1aa;
+    --text-subtle: #75757e;
+    --border: #26262e;
+    --border-strong: #383842;
+    --accent: #ff4d5e;
+    --accent-hover: #ff7280;
+    --accent-wash: rgba(255, 77, 94, 0.1);
+    --skeleton: #202028;
+    --skeleton-sheen: #2a2a34;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+/* Cross-fading the whole page on every hover would be wasteful, so the
+   global colour transition is switched on only for the moment the theme
+   actually flips (see useTheme). */
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    fill var(--dur) var(--ease) !important;
 }
 
 * {
@@ -43,8 +126,10 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
@@ -57,23 +142,84 @@ a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
-.label {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+.muted {
+  color: var(--text-muted);
 }
 
 ::selection {
-  background: var(--signal-amber);
-  color: var(--bg);
+  background: var(--accent-wash);
+  color: var(--text);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheen {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.rise {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+}
+
+.skeleton {
+  display: block;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(
+      90deg,
+      var(--skeleton) 25%,
+      var(--skeleton-sheen) 50%,
+      var(--skeleton) 75%
+    )
+    0 0 / 200% 100%;
+  animation: sheen 1.4s linear infinite;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,6 +227,8 @@ a {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,0 +1,89 @@
+/* No fixed aspect-ratio: the box would reserve height from its own width, and on a wide
+   centre column that leaves a tall empty band around a small drawing. The SVG's viewBox
+   already carries the circuit's proportions, so height follows from width. */
+.track-map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.track-map__outline,
+.track-map__locator {
+  width: 100%;
+  height: auto;
+  max-height: 22rem;
+  overflow: visible;
+}
+
+.track-map__outline path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* The outline draws itself once on arrival: motion that explains the shape rather than
+   decorating it. Respects reduced-motion below. */
+@supports (stroke-dasharray: 1) {
+  .track-map__outline path {
+    animation: track-draw var(--dur-slow) var(--ease-out) both;
+    stroke-dasharray: none;
+  }
+}
+
+@keyframes track-draw {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.track-map__outline {
+  transform-origin: center;
+}
+
+.track-map__grid line,
+.track-map__equator {
+  stroke: var(--border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.track-map__equator {
+  stroke: var(--border-strong);
+  stroke-dasharray: 4 4;
+}
+
+.track-map__halo {
+  fill: var(--accent-wash);
+}
+
+.track-map__pin {
+  fill: var(--accent);
+}
+
+.track-map__coords {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-map__outline path {
+    animation: none;
+  }
+}

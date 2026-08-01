@@ -1,0 +1,127 @@
+/* The homepage is the one page that outgrows --shell: three columns cannot live in 760px.
+   It gets its own wider measure while keeping the same gutters as the rest of the site. */
+/* `width: 100%` is load-bearing, not redundant. #root is a column flex container, and the
+   `auto` side margins make this a flex item with auto cross-axis margins — which disables
+   stretch and shrink-to-fits the page to its content, leaving dead space on either side
+   however large max-width is. */
+.home {
+  width: 100%;
+  max-width: var(--shell-wide);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-8) var(--space-16);
+}
+
+/* The rails are sized to their content and the centre panel absorbs the remaining width,
+   so a wider display grows the race panel rather than stretching the tables. */
+/* All three columns share the extra width. Giving it all to the centre stretches session
+   rows into a name on the far left and a time on the far right, with nothing between. */
+.home__grid {
+  display: grid;
+  grid-template-columns: minmax(17rem, 1fr) minmax(0, 2fr) minmax(21rem, 1.15fr);
+  gap: var(--space-10);
+  align-items: start;
+}
+
+.home__rail {
+  position: sticky;
+  top: var(--space-8);
+  min-width: 0;
+}
+
+.home__main {
+  min-width: 0;
+}
+
+.home__as-of {
+  margin: var(--space-10) 0 0;
+  font-size: 0.75rem;
+  color: var(--text-subtle);
+  text-align: center;
+}
+
+.home__error {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background-color: var(--surface-hover);
+  border-radius: var(--radius);
+}
+
+.home__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.home__skeleton span {
+  height: 1rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--skeleton) 0%,
+    var(--skeleton-sheen) 50%,
+    var(--skeleton) 100%
+  );
+  background-size: 200% 100%;
+  animation: home-shimmer 1.4s var(--ease) infinite;
+}
+
+.home__skeleton span:nth-child(2) {
+  width: 80%;
+}
+
+.home__skeleton span:nth-child(3) {
+  width: 60%;
+}
+
+.home__skeleton span:nth-child(4) {
+  width: 90%;
+}
+
+@keyframes home-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Below three columns the rails stop being rails: sticky positioning and viewport-capped
+   scroll areas both stop making sense once the content is stacked. */
+@media (max-width: 1080px) {
+  .home__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+  }
+
+  .home__rail {
+    position: static;
+  }
+
+  /* Next race first, then standings, then the long calendar (AC-26). */
+  .home__main {
+    order: 1;
+  }
+
+  .home__rail--standings {
+    order: 2;
+  }
+
+  .home__rail--calendar {
+    order: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .home {
+    padding: var(--space-6) var(--space-4) var(--space-12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__skeleton span {
+    animation: none;
+  }
+}

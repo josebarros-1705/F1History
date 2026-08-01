@@ -1,144 +1,266 @@
-.drivers-list {
+.drivers {
   flex: 1;
-  padding: var(--space-8);
-  max-width: 960px;
   width: 100%;
+  max-width: var(--shell);
   margin: 0 auto;
+  padding: var(--space-12) var(--space-8) var(--space-16);
 }
 
-.drivers-list__masthead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-bottom: var(--space-6);
+.drivers__intro {
+  margin-bottom: var(--space-8);
 }
 
-.drivers-list__title {
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: 1.75rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+.drivers__title {
   margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
-.drivers-list__count {
-  color: var(--text-dim);
+.drivers__subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.drivers__notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+.drivers__notice--error {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: var(--accent-wash);
+}
+
+.drivers__notice--error strong {
+  color: var(--accent);
+}
+
+.drivers__notice code {
+  font-size: 0.875em;
+}
+
+.drivers__table {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: 60ms;
+}
+
+.drivers__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The name column is capped rather than left as 1fr: an unbounded 1fr strands
+   nationality against the far edge and opens a dead gap mid-row. */
+.drivers__row {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(7rem, 17rem) 1fr 3.5rem 1rem;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+}
+
+.drivers__head {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-subtle);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.drivers__list > li + li .drivers__row,
+.drivers__row--skeleton + .drivers__row--skeleton {
+  border-top: 1px solid var(--border);
+}
+
+.drivers__list > li {
+  animation: rise var(--dur-slow) var(--ease-out) both;
+  animation-delay: min(calc(var(--i, 0) * 22ms), 400ms);
+}
+
+.drivers__row--skeleton {
+  animation: fade-in var(--dur) var(--ease) both;
+  animation-delay: min(calc(var(--i, 0) * 40ms), 400ms);
+}
+
+.drivers__link {
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+/* The accent edge is drawn as a pseudo-element that scales from the centre,
+   so it wipes in rather than blinking on. */
+.drivers__link::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.drivers__link:hover,
+.drivers__link:focus-visible {
+  background: var(--surface-hover);
+}
+
+.drivers__link:hover::before,
+.drivers__link:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* The table clips its corners, so the default 2px outline offset would be
+   cut off on the first and last rows — inset it instead. */
+.drivers__link:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.drivers__code {
+  color: var(--text-muted);
   font-size: 0.8125rem;
-  letter-spacing: 0.04em;
 }
 
-.drivers-list__loading,
-.drivers-list__empty {
-  color: var(--text-dim);
-  padding: var(--space-8) 0;
+.drivers__name {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.drivers-list__error {
-  color: var(--signal-red);
+.drivers__name strong {
   font-weight: 600;
 }
 
-.drivers-list__grid {
-  display: flex;
-  flex-direction: column;
-}
-
-.drivers-list__row {
-  display: grid;
-  grid-template-columns: 4.5rem 1fr 8rem 3.5rem;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-3) var(--space-2);
-  border-bottom: 1px solid var(--rule);
-}
-
-.drivers-list__row--head {
-  border-bottom: 1px solid var(--rule-bright);
-  padding-bottom: var(--space-2);
-}
-
-.drivers-list__row--data {
-  text-decoration: none;
-  color: var(--text);
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
-}
-
-.drivers-list__row--data:hover,
-.drivers-list__row--data:focus-visible {
-  border-bottom-color: var(--signal-amber);
-  background: color-mix(in srgb, var(--signal-amber) 6%, transparent);
-  outline: none;
-}
-
-.drivers-list__row--data:focus-visible {
-  box-shadow: inset 2px 0 0 var(--signal-amber);
-}
-
-.drivers-list__code {
-  color: var(--text-dim);
-}
-
-.drivers-list__nationality {
-  color: var(--text-dim);
+.drivers__nationality {
+  color: var(--text-muted);
   font-size: 0.875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.drivers-list__pager {
+.drivers__number {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.drivers__chevron {
+  color: var(--text-subtle);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease-out);
+}
+
+.drivers__link:hover .drivers__chevron,
+.drivers__link:focus-visible .drivers__chevron {
+  opacity: 1;
+  transform: none;
+}
+
+.skeleton--code {
+  width: 2.25rem;
+}
+.skeleton--name {
+  width: min(55%, 11rem);
+}
+.skeleton--nat {
+  width: 4.5rem;
+}
+.skeleton--num {
+  width: 1.25rem;
+  margin-left: auto;
+}
+
+.pager {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--space-6);
-  margin-top: var(--space-8);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--rule);
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
 }
 
-.drivers-list__pager-btn {
+.pager__btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  background: none;
-  border: 1px solid var(--rule-bright);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
   padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: border-color 150ms ease, color 150ms ease;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease-out);
 }
 
-.drivers-list__pager-btn:hover:not(:disabled) {
-  border-color: var(--signal-red);
-  color: var(--signal-red);
+.pager__btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
 }
 
-.drivers-list__pager-btn:disabled {
-  color: var(--text-faint);
-  border-color: var(--rule);
+.pager__btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.pager__btn:disabled {
+  color: var(--text-subtle);
+  background: transparent;
   cursor: not-allowed;
 }
 
-.drivers-list__pager-count {
-  color: var(--text-dim);
+.pager__status {
+  color: var(--text-muted);
   font-size: 0.875rem;
 }
 
 @media (max-width: 640px) {
-  .drivers-list {
-    padding: var(--space-4);
+  .drivers {
+    padding: var(--space-8) var(--space-4) var(--space-12);
   }
 
-  .drivers-list__row {
-    grid-template-columns: 3rem 1fr 3rem;
+  .drivers__title {
+    font-size: 1.625rem;
   }
 
-  .drivers-list__nationality {
+  .drivers__row {
+    grid-template-columns: 3rem 1fr 2.5rem;
+    gap: var(--space-3);
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .drivers__nationality,
+  .drivers__chevron {
     display: none;
   }
 }

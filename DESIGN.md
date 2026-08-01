@@ -1,164 +1,286 @@
 ---
 name: F1Portal
-description: A wired schematic for browsing F1 history — every fact a connection, never a boxed stat.
+description: A quiet reference archive for F1 history — plain surfaces, one accent, and motion that only ever confirms what just happened.
 colors:
-  bg: "#0a0a0a"
-  text: "#f5f4ef"
-  text-dim: "#8f8d84"
-  text-faint: "#5c5b54"
-  rule: "#2c2b26"
-  rule-bright: "#46443c"
-  signal-red: "#e10600"
-  signal-amber: "#ffb800"
-  signal-green: "#00d26a"
+  bg: "#fbfbfa"
+  surface: "#ffffff"
+  surface-hover: "#f4f4f2"
+  text: "#16161a"
+  text-muted: "#6b6b73"
+  text-subtle: "#9a9aa2"
+  border: "#e7e6e3"
+  border-strong: "#d4d3cf"
+  accent: "#c8102e"
+  accent-hover: "#a30d25"
+  skeleton: "#eeedea"
+  skeleton-sheen: "#f8f8f6"
+  dark-bg: "#121215"
+  dark-surface: "#191920"
+  dark-surface-hover: "#20202a"
+  dark-text: "#f2f2f0"
+  dark-text-muted: "#a1a1aa"
+  dark-text-subtle: "#75757e"
+  dark-border: "#26262e"
+  dark-border-strong: "#383842"
+  dark-accent: "#ff4d5e"
+  dark-accent-hover: "#ff7280"
+  dark-skeleton: "#202028"
+  dark-skeleton-sheen: "#2a2a34"
 typography:
-  label:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    letterSpacing: "0.08em"
-  title:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 800
-    letterSpacing: "0.02em"
+  heading:
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    letterSpacing: "-0.03em"
   body:
-    fontFamily: "Archivo, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Inter, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 400
   data:
     fontFamily: "IBM Plex Mono, ui-monospace, SF Mono, monospace"
     fontVariationNumeric: "tabular-nums"
+  scale:
+    display: "2rem"
+    title: "1.625rem"
+    subtitle: "1.375rem"
+    lead: "1.0625rem"
+    body: "0.9375rem"
+    compact: "0.875rem"
+    label: "0.8125rem"
+    meta: "0.75rem"
 spacing:
   "1": "0.25rem"
   "2": "0.5rem"
   "3": "0.75rem"
   "4": "1rem"
+  "5": "1.25rem"
   "6": "1.5rem"
   "8": "2rem"
+  "10": "2.5rem"
   "12": "3rem"
+  "16": "4rem"
+rounded:
+  sm: "6px"
+  md: "10px"
+  lg: "14px"
 components:
-  pager-btn:
-    backgroundColor: "transparent"
+  row-link:
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.text}"
+    padding: "{spacing.3} {spacing.5}"
+  row-link-hover:
+    backgroundColor: "{colors.surface-hover}"
+  pager-btn:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.sm}"
     padding: "{spacing.2} {spacing.4}"
   pager-btn-hover:
-    textColor: "{colors.signal-red}"
-  row-hover:
-    backgroundColor: "color-mix(in srgb, {colors.signal-amber} 6%, transparent)"
+    backgroundColor: "{colors.surface-hover}"
+  theme-toggle:
+    backgroundColor: "transparent"
+    textColor: "{colors.text-muted}"
+    height: "34px"
+    width: "34px"
+  reference-link:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.sm}"
+    padding: "{spacing.3} {spacing.4}"
 ---
 
 # Design System: F1Portal
 
 ## Overview
 
-**Creative North Star: "Signal Grid"**
+**Creative North Star: "Quiet Reference"**
 
-F1Portal's driver archive borrows its visual grammar from two real F1 artifacts at once: the traffic-signal red/amber/green of the sport's own start lights, and the wiring-schematic precision of a timing-tower readout. The system refuses the generic sports-stats template — same-size avatar cards, colorful category badges, a hero metric up top — in favor of a flat, near-black instrument panel where every fact on a driver's page is drawn as a connection on a spine, not a box on a grid.
+F1Portal is a reference archive, and it should feel like one: a calm reading surface,
+generous spacing, and type doing nearly all the work. The previous system ("Signal Grid")
+borrowed the vocabulary of a pit-wall telemetry readout — pure black, neon red/amber/green
+state colours, uppercase tracked labels, a schematic "wire" connecting each fact. That
+vocabulary reads as a racing game HUD rather than as a reference tool, and it was replaced
+wholesale.
 
-Color is disciplined to the point of austerity: red, amber, and green exist nowhere as decoration. They appear only to communicate state — a hovered row, an active connector, a live-status indicator — the same way a real signal light means nothing until something changes. At rest, the system is monochrome: paper-white text on flat black, with muted grays doing all the structural work.
+The replacement earns its polish through restraint and motion instead of through chrome.
+There is one accent colour, used sparingly. There are no neon state colours. Nothing is
+uppercase-tracked. What makes it feel finished is that every change of state — a hover, a
+page load, a theme flip — is *eased* rather than switched.
 
 **Key Characteristics:**
-- Flat black base, zero shadows, zero glow — depth comes from rule-lines and contrast, never blur
-- Signal red/amber/green reserved exclusively for interaction state, never for identity or decoration
-- Monospace exclusively for data (codes, numbers, dates) — never as a "technical" costume
-- Sharp corners throughout; the only circles in the system are schematic connector nodes
+- Two fully-tuned themes (light default, dark counterpart), driven by `[data-theme]` on `<html>`
+- One accent red, used for links, focus, and the wordmark — never as decoration or fill
+- Sentence case everywhere; monospace reserved for codes, numbers, and identifiers
+- Soft rounding (6–14px) and hairline borders; a single very soft shadow, only under photos
+
+## Themes
+
+Both themes are complete, first-class palettes — the dark one is not a filter over the light
+one. Tokens are declared twice, under `:root[data-theme='light']` and `:root[data-theme='dark']`,
+and every component reads tokens only. No component hard-codes a colour.
+
+**Resolution order:** a stored choice in `localStorage['f1portal-theme']` wins; otherwise the
+OS `prefers-color-scheme` decides. An inline script in `index.html` stamps `data-theme` before
+first paint so a dark-mode visitor never sees a white flash. The app keeps following the OS
+until the user pins a theme with the toggle.
+
+### Named Rules
+**The Pre-Paint Rule.** The theme must be resolved in `index.html`, not in React. Any theme
+decision that waits for hydration is a visible flash, which is the one unforgivable defect in
+a two-theme system.
+
+**The Token-Only Rule.** A component that hard-codes a hex value is broken in one of the two
+themes by definition.
 
 ## Colors
 
-Near-monochrome by design — the palette's discipline *is* the point.
-
-### Primary
-- **Signal Red** (`#e10600`): the loudest state color. Reserved for pagination hover and error text. Never used at rest.
-
-### Secondary
-- **Signal Amber** (`#ffb800`): the "current attention" state. Row hover, focused link, active wire connector.
-
-### Tertiary
-- **Signal Green** (`#00d26a`): reserved for a single, genuine system-status use — the "archive online" indicator dot beside the wordmark. Not reused elsewhere; introducing it as a second general-purpose accent would dilute its one honest meaning.
+### Accent
+- **Light `#c8102e` / Dark `#ff4d5e`** — one racing red per theme, chosen for contrast against
+  its own background rather than for brand consistency across the two. It appears on the `F1`
+  wordmark, focus rings, the row hover edge, and error text. Nothing else.
 
 ### Neutral
-- **Void Black** (`#0a0a0a`): the only background. No raised surface, no card fill — the system has never needed one.
-- **Paper** (`#f5f4ef`): primary text.
-- **Dim** (`#8f8d84`): secondary text — labels, nationality column, back-links at rest. Passes 4.5:1+ against Void Black.
-- **Faint** (`#5c5b54`): disabled-state text only (pagination boundaries). Below body-text contrast by design — disabled controls are exempt.
-- **Rule** (`#2c2b26`) / **Rule Bright** (`#46443c`): the two hairline weights every divider and connector line is drawn from.
+Six neutrals per theme carry everything else: `bg`, `surface`, `surface-hover`, and three text
+weights (`text`, `text-muted`, `text-subtle`) plus two border weights (`border`, `border-strong`).
+Structure comes from these, never from colour.
 
 ### Named Rules
-**The State-Only Rule.** Red, amber, and green never appear on a page at rest. If a color shows without the user having done anything, it's a bug, not a feature.
+**The One-Accent Rule.** There is no secondary or tertiary accent. If something needs to stand
+out and red is already taken, it needs hierarchy — size, weight, or space — not another hue.
 
 ## Typography
 
-**Body/Label Font:** Archivo (with system-ui, -apple-system, Segoe UI fallback)
-**Data Font:** IBM Plex Mono (with ui-monospace, SF Mono fallback)
+**UI Font:** Inter (system-ui fallback stack)
+**Data Font:** IBM Plex Mono
 
-**Character:** One geometric grotesk carries every heading, label, and paragraph — product UI doesn't need a display/body pairing. Plex Mono is reserved entirely for driver codes, car numbers, and dates, giving numeric data a technical, instrument-panel credibility the prose font doesn't have.
+Inter carries every heading, label, and paragraph in sentence case. Headings run tight
+(`-0.03em`) at 700; body sits at 0.9375rem. Plex Mono is reserved for driver codes, car
+numbers, and slug identifiers — anything that is a code rather than a word.
 
-### Hierarchy
-- **Title** (800, 1.75rem, uppercase, 0.02em tracking): page-level headings only ("Drivers").
-- **Name** (500/800 mixed weight, 2rem): driver detail page's given/family name, family name bolder than given name.
-- **Body** (400, 1rem): driver names in the roster, wire node values in prose form.
-- **Data** (mono, 1rem, tabular-nums): codes, numbers, dates — anything measured or counted.
-- **Label** (600, 0.75rem, 0.08em tracking, uppercase): column headers, field labels, button text.
+The ramp has eight steps, from `display` (2rem) down to `meta` (0.75rem) — see
+`typography.scale` above. Everything below `body` is supporting text: `compact` for dense
+rows, `label` for section labels, `meta` for timestamps, coordinates, and round numbers.
+Sizes off this ramp are a design decision, not a convenience; add a step rather than
+inventing a one-off value.
 
 ### Named Rules
-**The Measurement Rule.** Monospace marks a value as *measured* — a code, a count, a date. It never appears on prose just to look technical.
+**The Sentence-Case Rule.** No uppercase-with-tracking labels. `DRIVER ARCHIVE — 1950–PRESENT`
+is costume; "Driver archive" is a label.
+
+**The Measurement Rule.** Monospace marks a value as a *code or count*. It never appears on
+prose to look technical.
 
 ## Layout
 
-Content is a single centered column (max-width 720–960px depending on page), not a multi-column dashboard — the archive is read one driver or one roster page at a time. Spacing runs on an 8-step rem scale (0.25rem–3rem); rhythm is generous between major sections (page padding 2rem desktop, 1rem mobile) and tight within a data row. Responsive behavior is structural: the roster table drops its nationality column below 640px rather than shrinking text, and the wire's field-label column narrows from 8rem to 6rem.
+A single centred column under a sticky, blur-backed header. One `--shell` width (760px) is
+shared by the header and every page, so the wordmark, the page heading, and the table's left
+edge all sit on the same line — a header wider than its content reads as a misalignment, not
+as breathing room.
+
+The homepage is the sole exception: three columns cannot live in 760px, so it uses
+`--shell-wide` — full width, with `--space-8` gutters. A boxed three-column layout leaves
+the rails stranded in the middle of a wide display, which reads as an unfinished page rather
+than a considered measure. Width goes to the centre panel: the rails are sized to their
+content (17rem calendar, 21rem standings) and only the race panel grows.
+
+The alignment rule still holds — the header adopts the wide measure on that route, sharing
+the same `--space-8` gutter, so the wordmark stays on the content's left edge. Any future
+page needing the wide measure widens the header the same way; two measures is the limit, and
+a third would mean the layout system, not the page, needs rethinking. Spacing runs a 10-step rem scale. The roster is a bordered, rounded table
+whose rows are separated by hairlines; below 640px it drops the nationality column and the
+hover chevron rather than shrinking type.
+
+### Named Rules
+**The Shared-Shell Rule.** Header and page content read from `--shell`. A page that sets its
+own max-width breaks alignment with the wordmark above it.
+
+**The Capped-Column Rule.** Data columns are capped (`minmax(7rem, 17rem)` on the driver name)
+rather than left as bare `1fr`. An unbounded `1fr` strands the next column against the far
+edge and opens a dead gap mid-row at desktop widths.
 
 ## Elevation & Depth
 
-Flat, deliberately. There are no shadows anywhere in the system — not on hover, not on the reference-link box, not on the status dot. Depth is conveyed entirely through the rule-line hierarchy (`rule` vs. `rule-bright`) and through color-state changes on hover/focus. A colored glow was tried once on the status indicator during finish review and removed: on a black background, any blurred color shadow reads as generic AI-generated chrome, not as the system's own signal.
-
-### Named Rules
-**The Flat-By-Default Rule.** No box-shadow carries color, ever. Elevation state is communicated by border-color and background-tint changes only.
+Almost flat. `--shadow-sm` appears under the driver photo frame and nowhere else; `--shadow`
+is defined but currently unused. Depth is otherwise carried by `surface` sitting one step off
+`bg`, plus hairline borders.
 
 ## Shapes
 
-Rectilinear throughout — no border-radius on any container, button, or input. The two exceptions are the schematic connector dots (status indicator, wire nodes), which are perfect circles specifically because they represent a node on a wire, not a UI affordance being softened. A rounded corner anywhere else in this system is a mistake, not a variant.
+Gently rounded: 6px on controls, 10px on containers, 14px reserved for larger panels. The
+theme toggle is a circle. This is a deliberate reversal of the old system's zero-radius rule —
+sharp corners on a black field were part of what read as "HUD".
+
+## Motion
+
+Motion is the main source of polish, and it is strictly confirmatory — it shows what changed,
+never decorates. Two easings and three durations cover everything.
+
+- **`--ease-out` `cubic-bezier(0.16, 1, 0.3, 1)`** — decelerates hard, so a 200ms move reads as
+  *settled* rather than *stopped*. Used for anything that travels.
+- **`--ease` `cubic-bezier(0.4, 0, 0.2, 1)`** — colour and opacity changes.
+- **140ms / 220ms / 380ms** — hover feedback / state change / entrance.
+
+**Where motion appears:**
+- **Entrance:** content fades and rises 8px. Roster rows stagger at 22ms each, capped at 400ms
+  total so page 18 doesn't animate slower than page 1. Detail facts stagger at 55ms.
+- **Loading:** shimmering skeleton rows in the real row geometry — never a spinner, never a
+  layout jump when data lands.
+- **Hover:** row background tint plus a 2px accent edge that scales in from the centre, and a
+  chevron that slides 4px into place.
+- **Theme flip:** the global colour transition is switched on only for the 260ms of the flip
+  (via a `.theme-switching` class on `<html>`), so hovers stay instant the rest of the time.
+  The toggle's sun and moon share one grid cell and rotate through each other.
+- **Photos:** fade up from a skeleton-coloured frame on load, scaling 1.04 → 1.
+
+### Named Rules
+**The Confirmation Rule.** Every animation answers "what just changed?". Motion with no state
+change behind it — a looping accent, a decorative drift — does not belong.
+
+**The Capped-Stagger Rule.** Any staggered list must cap its total delay. Per-item delay
+without a ceiling makes long lists feel broken.
+
+**The Reduced-Motion Rule.** `prefers-reduced-motion: reduce` collapses every duration to
+0.01ms globally, and the theme flip skips its transition class entirely. All of it must remain
+fully usable with motion off.
 
 ## Components
 
-### Buttons (pagination)
-- **Shape:** sharp rectangle, 1px border (`rule-bright`)
-- **Default:** transparent background, paper-white text
-- **Hover:** border and text shift to Signal Red; disabled state drops to `text-faint` with no hover response
-- **Icon:** drawn 1.5px-stroke SVG arrows (`ArrowLeftIcon`/`ArrowRightIcon`), never Unicode glyphs
+### Roster table
+Bordered, rounded, `surface`-filled container clipping hairline-separated rows. Grid columns:
+code / name / nationality / number / chevron. Family name at 600, given name at 400 — the
+scannable token is bolder. Focus uses an inset outline because the container clips its corners.
 
-### List rows (roster)
-- **Style:** no card, no border box — a CSS-grid row separated only by a 1px `rule` bottom border
-- **Hover/Focus:** bottom border shifts to Signal Amber, background tints 6% amber; focus-visible adds a 2px inset amber left-edge specifically as a keyboard indicator, not a decorative accent
-- **Data alignment:** code and number columns are monospace and right-weighted for scannability; name column is the only proportional-width column
+### Pagination
+Two bordered buttons with chevrons and a "Page *n* of *n*" status between them. Buttons scale
+to 0.97 on press. Hidden entirely when there is only one page.
 
-### Wire (driver detail's signature component)
-- **Style:** a vertical 1px spine (`rule-bright`) with one connector node per fact (code, number, nationality, born); each node is a hollow circle (9px, `rule-bright` border) joined to its label by a horizontal 1px tick
-- **Hover:** the node's connector line and dot fill Signal Amber — "current reaching a lamp"
-- **Values:** always monospace; missing data renders as a plain hyphen (`-`), never an em dash, never blank
+### Driver detail
+Photo (when one exists) beside a heading block; facts below as a `<dl>` of hairline-separated
+label/value rows. The old schematic "wire" with connector nodes is gone.
 
-### Reference link
-- **Style:** 1px `rule` border box, no fill
-- **Hover:** border and text shift to Signal Red
+### Photo frame
+112×134 (88×106 mobile), `object-fit: cover`, 10px radius, `--shadow-sm`. Coverage is partial
+by design — only current-era drivers have an OpenF1 headshot. Historical drivers render **no
+frame and no placeholder**; the header collapses to one column.
 
-### Photo frame (partial coverage — current-era drivers only)
-- **Coverage rule:** real photography exists only for drivers active in the current season (sourced from an official, already-consistent headshot feed). Historical drivers render no frame, no placeholder, no empty gap — the two-column layout only activates when a photo exists.
-- **Style:** fixed 200×240 frame (140×168 on mobile), `object-fit: cover` so source images of slightly different dimensions still land identically, 1px `rule` border, sharp corners — no exception to the Shapes system for photographic content.
-- **Treatment:** full color, no filter. It's the one color-at-rest element in an otherwise monochrome system — a deliberate exception, not an oversight; a real photograph is source material, not a UI surface bound by the state-only color rule.
-- **Layout:** two-column grid (`200px 1fr`) beside the wire on desktop; stacks to a single column, photo first, below 640px.
+### Theme toggle
+34px circular button in the header. Sun and moon occupy the same grid cell and swap by rotating
+90° through each other with a scale, so the button never reflows.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep red/amber/green exclusively tied to interaction or genuine system status — never decoration, never identity.
-- **Do** use monospace only for codes, counts, and dates.
-- **Do** render missing/null data as a plain hyphen (`-`).
-- **Do** draw icons as 1.5px-stroke inline SVG, matching the wire motif's line weight.
-- **Do** leave a fact's photo/media slot entirely absent when no real source exists — never a placeholder, silhouette, or generated stand-in standing in for a real photo.
+- **Do** read colours from tokens so both themes stay correct.
+- **Do** cap staggered animation delays.
+- **Do** use skeletons shaped like the real content, never spinners.
+- **Do** render missing data as an em dash (`—`).
+- **Do** leave a photo slot entirely absent when no real source exists — no placeholder, no
+  silhouette, no generated stand-in.
 
 ### Don't:
-- **Don't** add box-shadow of any color, blurred or not — flat depth only.
-- **Don't** add border-radius to containers, buttons, or inputs — circles are reserved for schematic nodes only.
-- **Don't** use Unicode arrows or emoji as icons.
-- **Don't** reintroduce the em-dash as an empty-value placeholder — a plain hyphen reads the same without tripping AI-cadence heuristics at scale (881 rows of "—" is a real tell, not a style).
-- **Don't** apply decorative filters (sepia, duotone, tint) to driver photos — full color, unfiltered, is the standard.
+- **Don't** introduce a second accent colour.
+- **Don't** use uppercase tracked labels.
+- **Don't** animate anything that isn't confirming a state change.
+- **Don't** resolve the theme in React — it must be settled before first paint.
+- **Don't** reintroduce pure black (`#000`–`#0a0a0a`) as the dark background; `#121215` with a
+  lifted `surface` is what keeps the dark theme from reading as a game HUD.

@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using F1Portal.Api.Common.Persistence;
 using F1Portal.Api.Features.Drivers;
+using F1Portal.Api.Features.Drivers.Domain;
+using F1Portal.Api.Features.Drivers.Queries;
 using F1Portal.Tests.Fixtures;
 using Microsoft.Extensions.DependencyInjection;
 

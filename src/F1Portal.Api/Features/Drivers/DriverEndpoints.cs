@@ -1,4 +1,6 @@
 using F1Portal.Api.Common.Extensions;
+using F1Portal.Api.Features.Drivers.Commands;
+using F1Portal.Api.Features.Drivers.Queries;
 using Mediator;
 using Microsoft.AspNetCore.Http.HttpResults;
 

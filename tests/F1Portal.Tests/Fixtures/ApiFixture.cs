@@ -1,4 +1,5 @@
 using F1Portal.Api.Common.Persistence;
+using F1Portal.Api.Features.DataImport;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -21,15 +22,30 @@ public class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         await db.Database.MigrateAsync();
     }
 
+    /// <summary>
+    /// Truncates every table in one statement. CASCADE is required because these tables
+    /// are linked by foreign keys; listing them together avoids ordering concerns and
+    /// keeps this correct as new tables are added.
+    /// </summary>
     public async Task ResetDatabaseAsync()
     {
         using var scope = Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        await db.Database.ExecuteSqlRawAsync("""TRUNCATE TABLE "Drivers" RESTART IDENTITY""");
+        await db.Database.ExecuteSqlRawAsync(
+            """
+            TRUNCATE TABLE
+                "Drivers", "Circuits", "Constructors", "Races", "RaceWinners",
+                "DriverStandings", "ConstructorStandings", "ImportRuns"
+            RESTART IDENTITY CASCADE
+            """);
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        // The import scheduler is a hosted service: left enabled it would start with every
+        // test host and call the live Jolpica API. Tests seed their own data instead.
+        builder.UseSetting($"{ImportSchedulerOptions.SectionName}:Enabled", "false");
+
         builder.ConfigureServices(services =>
         {
             services.RemoveAll<DbContextOptions<AppDbContext>>();

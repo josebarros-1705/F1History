@@ -12,10 +12,13 @@ export default defineConfig({
       usePolling: true,
     },
     proxy: {
+      // Port 5249 is bound by BOTH launchSettings profiles ("http" and
+      // "https"), while 7129 exists only under "https" — targeting 5249 means
+      // the proxy works whichever profile Rider launches. Plain HTTP also
+      // sidesteps the self-signed dev certificate entirely.
       '/api': {
-        target: 'https://localhost:7129',
+        target: 'http://localhost:5249',
         changeOrigin: true,
-        secure: false,
       },
     },
   },
